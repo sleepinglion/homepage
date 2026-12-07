@@ -6,12 +6,17 @@ class NoticesController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
+    @title = t('activerecord.models.notice')
+    @meta_description = "#{t(:application_name)}의 #{t('activerecord.models.notice')} 목록입니다."
     @notices = Notice.order(:id=>'desc').page(params[:page]).per(15)
   end
 
   # GET /notices/1
   # GET /notices/1.json
   def show
+    @title = @notice.title
+    @meta_description = @notice.content
+    @meta_type = 'article'
   end
 
   # GET /notices/new

@@ -19,6 +19,7 @@ class QuestionsController < ApplicationController
   # GET /questions/1.json
   def show
     @title = @question.title
+    @meta_description = @question.content
     @comment  = Comment.build_from(@question, current_user, "")
 
     respond_to do |format|
@@ -102,6 +103,15 @@ class QuestionsController < ApplicationController
 
   def get_gg
     return set_question
+  end
+
+  protected
+
+  # 비밀글은 색인하지 않음
+  def seo_noindex?
+    return true if action_name == 'show' && @question&.secret?
+
+    super
   end
 
   private

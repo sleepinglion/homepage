@@ -1,4 +1,20 @@
 module JsonLdHelper
+  # <script type="application/ld+json"> 태그 출력
+  # 제목/본문에 "</script>" 등이 있어도 안전하도록 json_escape 처리
+  def json_ld_script(data)
+    return if data.blank?
+
+    content_tag(:script, json_escape(JSON.generate(data)).html_safe, type: "application/ld+json")
+  end
+
+  def json_ld_publisher
+    {
+      "@type": "Person",
+      "name": t(:author_name, default: "잠자는사자"),
+      "url": root_url
+    }
+  end
+
   def json_ld_tag(type='website', options: {})
     data = case type.to_s
            when "organization"
@@ -6,48 +22,19 @@ module JsonLdHelper
                "@context": "https://schema.org",
                "@type": "Organization",
                "url": root_url,
-               "name": options[:name] || Rails.application.class.module_parent_name,
-               "contactPoint": {
-                 "@type": "ContactPoint",
-                 "telephone": options[:phone] || "+82-2-0000-0000",
-                 "contactType": "customer service",
-                 "areaServed": "KR",
-                 "availableLanguage": ["Korean", "English"]
-               },
+               "name": options[:name] || t(:application_name),
                "sameAs": options[:same_as] || []
              }
-
-           when "local_business"
-             {
-               "@context": "https://schema.org",
-               "@type": options[:business_type] || "LocalBusiness",
-               "name": options[:name] || "My Business",
-               "image": options[:image] || image_url("store.jpg"),
-               "address": {
-                 "@type": "PostalAddress",
-                 "streetAddress": options[:street] || "서울시 종로구 123",
-                 "addressLocality": options[:city] || "서울",
-                 "postalCode": options[:zip] || "03000",
-                 "addressCountry": "KR"
-               },
-               "telephone": options[:phone] || "+82-2-0000-0000",
-               "url": root_url
-             }
-
            else
              {
                "@context": "https://schema.org",
                "@type": "WebSite",
                "url": root_url,
-               "name": options[:name] || Rails.application.class.module_parent_name,
-               "description":  I18n.t(:meta_description, default: "jedaeroweb.co.kr's good site"),
-               "publisher": {
-                 "@type": "Organization",
-                 "name":  options[:org_name] || 'Jedaeroweb',
-                 "logo": {
-                   "@type": "ImageObject",
-                 }
-               }
+               "name": options[:name] || t(:application_name),
+               "alternateName": t(:default_title),
+               "description": t(:meta_description),
+               "inLanguage": I18n.locale.to_s,
+               "publisher": json_ld_publisher
              }
            end
 
@@ -55,6 +42,8 @@ module JsonLdHelper
   end
 
   def json_ld_for_blog(post)
+    image = post.blog_picture&.picture.present? ? absolute_asset_url(post.blog_picture.picture.url) : absolute_asset_url(t(:meta_image))
+
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -62,38 +51,36 @@ module JsonLdHelper
         "@type": "WebPage",
         "@id": blog_url(post)
       },
+      "url": blog_url(post),
       "headline": post.title,
-      "description": post.description || truncate(strip_tags(post.content), length: 160),
-      "image": post.blog_picture ? post.blog_picture.picture.medium_thumb.url : '-',
+      "description": post.description.presence || post.content.to_plain_text.squish.truncate(160),
+      "image": [image],
       "author": {
         "@type": "Person",
-        "name": post.user&.nickname || "익명"
+        "name": post.user&.nickname || t(:author_name, default: "잠자는사자"),
+        "url": intro_index_url
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "My Blog",
-        "logo": {
-          "@type": "ImageObject",
-        }
-      },
-      "genre": post.blog_category.title || "블로그",
+      "publisher": json_ld_publisher,
+      "articleSection": post.blog_category&.title,
+      "keywords": post.tag_list.to_a.join(", ").presence,
+      "inLanguage": I18n.locale.to_s,
       "datePublished": post.created_at.iso8601,
       "dateModified": post.updated_at.iso8601
-    }
+    }.compact
   end
 
   def json_ld_for_gallery(gallery)
     {
       "@context": "https://schema.org",
-      "@type": "ImageGallery",
+      "@type": "ImageObject",
       "name": gallery.title,
       "url": gallery_url(gallery),
-      "image": {
-          "@type": "ImageObject",
-          "url": gallery.photo.url,
-          "caption": gallery.title,
-          "thumbnail": gallery.photo.medium_thumb.url
-        },
+      "contentUrl": absolute_asset_url(gallery.photo.url),
+      "thumbnailUrl": absolute_asset_url(gallery.photo.medium_thumb.url),
+      "caption": gallery.content.to_plain_text.squish.presence || gallery.title,
+      "creator": json_ld_publisher,
+      "creditText": t(:application_name),
+      "copyrightNotice": t(:application_name),
       "datePublished": gallery.created_at.iso8601,
       "dateModified": gallery.updated_at.iso8601
     }
@@ -103,67 +90,41 @@ module JsonLdHelper
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
+      "url": intro_index_url,
       "mainEntity": {
         "@type": "Person",
-        "name": t(:name),
-        "url": t(:site_full_url),
-        "image": '/images/intro/large_thumb_sl.jpg',
+        "name": t(:author_name, default: "잠자는사자"),
+        "url": root_url,
+        "image": absolute_asset_url('/images/intro/large_thumb_sl.jpg'),
         "jobTitle": t(:web_programer),
         "birthDate": "1981-06-02",
         "worksFor": {
           "@type": "Organization",
-          "name": "jedaeroweb"
+          "name": "jedaeroweb",
+          "url": "https://www.jedaeroweb.co.kr"
         },
-        "sameAs": ["https://t.me/toughjjh", "https://github.com/sleepinglion"]
+        "sameAs": ["https://github.com/sleepinglion", "https://www.instagram.com/sleepinglion.pe.kr/"]
       }
     }
   end
 
-
-  def json_ld_for_article(record)
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": record.try(:title) || record.try(:name),
-      "description": truncate(
-        strip_tags(record.content&.body&.to_s.to_s),
-        length: 150
-      ),
-      "author": {
-        "@type": "Person",
-        "name": record.try(:user)&.try(:nickname)
-      },
-      "datePublished": record.created_at.iso8601,
-      "dateModified": record.updated_at.iso8601,
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": polymorphic_url(record)   # <- 여기서 자동 처리
-      }
-    }
-  end
-
-
-  # 공지사항 단일 NewsArticle JSON-LD
+  # 공지사항 단일 Article JSON-LD
   def json_ld_for_notice(notice)
     {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
+      "@type": "Article",
       "headline": notice.title,
       "datePublished": notice.created_at.iso8601,
       "dateModified": notice.updated_at.iso8601,
       "author": {
         "@type": "Person",
-        "name": notice.user.nickname || "관리자"
+        "name": notice.user&.nickname || "관리자"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MySite",
-        "logo": {
-          "@type": "ImageObject",
-        }
-      },
+      "publisher": json_ld_publisher,
+      "image": [absolute_asset_url(t(:meta_image))],
+      "mainEntityOfPage": notice_url(notice),
       "url": notice_url(notice),
-      "description": notice.content.to_plain_text
+      "description": notice.content.to_plain_text.squish.truncate(160)
     }
   end
 
@@ -183,66 +144,53 @@ module JsonLdHelper
     }
   end
 
-  def qa_page_jsonld(obj)
-    entities =
-      if obj.is_a?(ActiveRecord::Relation) || obj.is_a?(Array)
-        obj.map { |q| build_question_entity(q) }
-      else
-        [build_question_entity(obj)]
+  # gretel 브레드크럼 -> BreadcrumbList
+  def json_ld_for_breadcrumbs
+    links = breadcrumbs.to_a
+    return if links.size < 2
+
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": links.map.with_index(1) do |link, idx|
+        {
+          "@type": "ListItem",
+          "position": idx,
+          "name": strip_tags(link.text.to_s),
+          "item": absolute_asset_url(link.url)
+        }
       end
+    }
+  end
+
+  # Google QAPage 는 페이지당 질문 1개 + 답변 1개 이상이어야 유효
+  # 이 사이트의 답변은 화면에 보이는 댓글(comment_threads)이므로 그것을 답변으로 사용
+  def qa_page_jsonld(question)
+    return if question.blank?
+
+    answers = question.comment_threads.includes(:user).order(:created_at).to_a
+    return if answers.empty?
 
     {
       "@context": "https://schema.org",
       "@type": "QAPage",
-      "mainEntity": entities
-    }
-  end
-
-  private
-
-  def build_question_entity(question)
-    answers  = question.answers
-    accepted = answers.find_by(accepted: true)
-    others   = accepted ? answers.where.not(id: accepted.id) : answers
-
-    # 질문/답변 텍스트를 순수 문자열로
-    question_text = if question.respond_to?(:content) && question.content.respond_to?(:to_plain_text)
-                      question.content.to_plain_text.squish
-                    else
-                      strip_tags(question.content.to_s).squish
-                    end
-
-    entity = {
-      "@type": "Question",
-      "name": question.title.to_s.squish,
-      "text": question_text,
-      "answerCount": answers.size
-    }
-
-    if accepted.present?
-      accepted_text = if accepted.content.respond_to?(:to_plain_text)
-                        accepted.content.to_plain_text.squish
-                      else
-                        strip_tags(accepted.content.to_s).squish
-                      end
-
-      entity["acceptedAnswer"] = {
-        "@type": "Answer",
-        "text": accepted_text
+      "mainEntity": {
+        "@type": "Question",
+        "name": question.title.to_s.squish,
+        "text": question.content.to_plain_text.squish.presence || question.title.to_s.squish,
+        "answerCount": answers.size,
+        "dateCreated": question.created_at.iso8601,
+        "author": { "@type": "Person", "name": userName(question).presence || "익명" },
+        "suggestedAnswer": answers.map do |comment|
+          {
+            "@type": "Answer",
+            "text": comment.body.to_s.squish,
+            "dateCreated": comment.created_at.iso8601,
+            "url": "#{question_url(question)}#comment#{comment.id}",
+            "author": { "@type": "Person", "name": comment.user&.nickname || comment.try(:name).presence || "익명" }
+          }
+        end
       }
-    end
-
-    if others.any?
-      entity["suggestedAnswer"] = others.map do |answer|
-        answer_text = if answer.content.respond_to?(:to_plain_text)
-                        answer.content.to_plain_text.squish
-                      else
-                        strip_tags(answer.content.to_s).squish
-                      end
-        { "@type": "Answer", "text": answer_text }
-      end
-    end
-
-    entity
+    }
   end
 end

@@ -8,7 +8,10 @@
     <% end %>
     <div class="container">
       <!-- 서비스 이름 (왼쪽) -->
-      <h1><%= link_to t(:service_name), '/', class: "navbar-brand" %></h1>
+      <%# h1 은 홈에서만 사이트명, 하위 페이지에서는 페이지 제목(page_header)이 h1 %>
+      <%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'site-title') do %>
+        <%= link_to t(:service_name), root_path, class: "navbar-brand" %>
+      <% end %>
 
       <!-- 모바일 토글 버튼 (오른쪽 끝) -->
       <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
@@ -18,7 +21,7 @@
       <!-- Offcanvas 메뉴 (모바일) -->
       <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
         <div class="offcanvas-header">
-          <h5 class="offcanvas-title">매뉴</h5>
+          <div class="offcanvas-title h5">메뉴</div>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">

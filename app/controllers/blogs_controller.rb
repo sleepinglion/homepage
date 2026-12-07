@@ -8,7 +8,7 @@ class BlogsController < ApplicationController
 
     if params[:blog_category_id]
       @blog_category = BlogCategory.find(params[:blog_category_id])
-      @title = t('activerecord.models.blog')+" > #{@blog_category.title}"
+      @title = "#{@blog_category.title} - #{t('activerecord.models.blog')}"
       @meta_description = "#{@blog_category.title} 카테고리 글 목록입니다. #{t(:meta_description_blog)}"
       @blogs = Blog.where(blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
     else
@@ -31,12 +31,25 @@ class BlogsController < ApplicationController
     @comment  = Comment.build_from(@blog, current_user, "")
     @blog_categories = BlogCategory.where(leaf: true, enable: true)
 
-    @meta_description = @blog.description.presence || t(:meta_description_blog)
+    @meta_description = @blog.description.presence || @blog.content || t(:meta_description_blog)
     @title = @blog.title
-
-    if params[:blog_category_id]
-      @blog_category = BlogCategory.find(params[:blog_category_id])
+    @meta_type = 'article'
+    @meta_url = blog_url(@blog)
+    if @blog.blog_picture&.picture.present?
+      @meta_image = @blog.blog_picture.picture.url
     end
+
+    set_meta_tags article: {
+      published_time: @blog.created_at.iso8601,
+      modified_time: @blog.updated_at.iso8601,
+      section: @blog.blog_category&.title,
+      tag: @blog.tag_list.to_a
+    }
+
+    @blog_category = if params[:blog_category_id]
+                       BlogCategory.find_by(id: params[:blog_category_id])
+                     end
+    @blog_category ||= @blog.blog_category
 
 
     @related_blogs = Blog.joins(:tags)
@@ -48,17 +61,6 @@ class BlogsController < ApplicationController
     respond_to do |format|
       format.html
       format.json { render json: @blog }
-    end
-  end
-
-  def canonical_url_for_current_page
-    if controller_name == 'blogs' && action_name == 'show' && defined?(@blog) && @blog.present?
-      blog_url(@blog)
-    else
-      url_for(
-        only_path: false,
-        params: request.query_parameters.except(:page)
-      )
     end
   end
 

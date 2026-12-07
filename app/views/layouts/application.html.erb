@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 	<%= display_meta_tags(default_meta_tags) %>
 <meta name="author" content="Sleeping-Lion">
-<link rel="alternate" type="application/rss+xml" title="Sleeping-Lion RSS Feed" href="<%= t(:site_full_url) %>/feed?format=rss">
-	<%= stylesheet_link_tag "front", :media => "all", "data-turbolinks-track" => true %>
+<link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= feed_url(format: :rss) %>">
+	<%= stylesheet_link_tag "front", :media => "all" %>
 	<link rel="icon" href="/favicon.ico">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <%= csrf_meta_tags %>
 <%= csp_meta_tag -%>
 <%= yield :json_ld %>
+<%= json_ld_script(json_ld_for_breadcrumbs) unless current_page?(root_path) %>
 </head>
 <body>
 <%= render :partial => 'layouts/header' %>
@@ -19,7 +21,7 @@
 			<div class="jumbotron text-center mt-4 mb-4 p-5 rounded-4 bg-body">
 				<h2><%=raw t(:home_main_title) %></h2>
 				<h3 class="lead"><%=raw t(:home_main_description) %></h3>
-				<p>이곳은 잠자는 사자의 개인홈페이지로 웹제작 문의는 <a href="https://www.jedaeroweb.co.kr" target="_blank"  rel="noopener noreferrer">이곳</a>으로 해주세요</p>
+				<p>이곳은 잠자는 사자의 개인홈페이지로 웹제작 문의는 <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener">제대로웹</a>으로 해주세요</p>
 			</div>
 			<hr class="none">
 			<% else %>

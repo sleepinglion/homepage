@@ -10,10 +10,20 @@ class GalleriesController < ApplicationController
 
     @gallery_categories = GalleryCategory.all
 
-    if (params[:gallery_category_id])
+    if params[:gallery_category_id].present?
       @gallery_category_id = params[:gallery_category_id].to_i
     else
-      @gallery_category_id = @gallery_categories[0].id
+      @gallery_category_id = @gallery_categories.first&.id
+    end
+
+    gallery_category = @gallery_categories.find { |c| c.id == @gallery_category_id }
+    if gallery_category && params[:gallery_category_id].present?
+      @title = "#{gallery_category.title} - #{t('activerecord.models.gallery')}"
+    end
+
+    # 기본 카테고리를 명시한 URL은 /galleries 와 같은 내용이므로 canonical 통일
+    if @gallery_category_id == @gallery_categories.first&.id && params[:page].to_i <= 1
+      @meta_url = galleries_url
     end
 
     @galleries = Gallery.where(:gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
@@ -24,10 +34,7 @@ class GalleriesController < ApplicationController
       @gallery = @galleries[0]
     end
 
-    if @gallery
-      @title = @gallery.title
-      @meta_description = @gallery.content.to_s
-    end
+    # 목록 페이지는 목록 고유의 title/description 을 유지 (개별 사진 제목을 쓰면 상세 페이지와 중복됨)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -44,9 +51,10 @@ class GalleriesController < ApplicationController
 
     if @gallery
       @title = @gallery.title
-      @meta_description = @gallery.content.to_s
-
-      set_meta_tags canonical: gallery_url(@gallery)
+      @meta_description = @gallery.content.to_plain_text.presence || "#{@gallery.title} - #{t(:meta_description_gallery)}"
+      @meta_image = @gallery.photo.url if @gallery.photo.present?
+      @meta_type = 'article'
+      @meta_url = gallery_url(@gallery)
     end
   end
 

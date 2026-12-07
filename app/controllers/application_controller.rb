@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
 
   before_action :normalize_seo_query_params
   before_action :before_init
-  helper_method :default_meta_tags, :seo_noindex?
+  helper_method :default_meta_tags, :seo_noindex?, :absolute_asset_url
 
   def before_init
     @aside_blog_categories = BlogCategory.where(enable: true)
@@ -11,9 +11,9 @@ class ApplicationController < ActionController::Base
   end
 
   def default_meta_tags
-    meta_title       = @title.presence || t(:default_title)
-    meta_description = @meta_description.presence || t(:meta_description)
-    meta_image       = @meta_image.presence || t(:meta_image)
+    meta_title       = paginated_title(@title.presence || t(:default_title))
+    meta_description = normalize_meta_description(@meta_description.presence || t(:meta_description))
+    meta_image       = absolute_asset_url(@meta_image.presence || t(:meta_image))
     canonical        = @meta_url.presence || canonical_url_for_current_page
     og_title         = @og_title.presence || meta_title
     og_type          = @meta_type.presence || 'website'
@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
         image: meta_image,
         type: og_type,
         site_name: t(:application_name),
-        locale: I18n.locale.to_s
+        locale: og_locale
       },
       twitter: {
         card: 'summary_large_image',
@@ -75,6 +75,8 @@ class ApplicationController < ActionController::Base
   # /products?locale=ko&page=2 -> /products?page=2
   # /products?page=1&locale=en -> /products?locale=en
   def normalize_seo_query_params
+    return unless request.get? || request.head?
+
     clean = request.query_parameters.deep_dup
     changed = false
 
@@ -98,12 +100,19 @@ class ApplicationController < ActionController::Base
     redirect_to uri.to_s, status: :moved_permanently
   end
 
+  # 내용이 달라지는 정렬/검색/보기 방식 파라미터 (색인 제외 대상)
+  NOINDEX_QUERY_KEYS = %w[sort q search search_type search_detail keyword order list_type view tab per_page tags].freeze
+
+  # 목록 페이지에서 서로 다른 내용을 보여주므로 canonical에 남길 파라미터
+  CANONICAL_QUERY_KEYS = %w[page blog_category_id gallery_category_id].freeze
+
   # 공통 noindex 규칙
   # 필요하면 각 컨트롤러에서 override 가능
   def seo_noindex?
     return true if params[:no_layout].present?
-    return true if params[:sort].present?
-    return true if params[:q].present?
+    return true if response.status.to_i >= 400
+    return true if respond_to?(:devise_controller?, true) && devise_controller?
+    return true if %w[new edit create update].include?(action_name)
 
     if controller_name == "tags"
       tag = ActsAsTaggableOn::Tag.find_by(name: params[:tag])
@@ -112,27 +121,62 @@ class ApplicationController < ActionController::Base
       return true if tag.taggings_count.to_i < 5
     end
 
-    filter_keys = %w[list_type locale tag tags search search_type search_detail keyword order gallery_category_id blog_category_id view tab page per_page utf8]
-
-    (params.keys.map(&:to_s) & filter_keys).any?
+    # 경로 파라미터(:tag, :id 등)는 제외하고 실제 쿼리스트링만 검사
+    (request.query_parameters.keys.map(&:to_s) & NOINDEX_QUERY_KEYS).any?
   end
 
-  # canonical에는 locale(비기본 언어만) + page(2 이상만)만 허용
-  # 나머지 sort/filter/q 등은 제거
+  # canonical에는 목록 구분용 파라미터(page 2 이상, 카테고리)만 허용
+  # 상세(show) 페이지는 쿼리스트링을 모두 제거
+  # locale 파라미터는 내용이 바뀌지 않으므로 제거
   def canonical_url_for_current_page
     allowed = {}
 
-    page = params[:page].to_i
-    allowed[:page] = page if page > 1
+    unless action_name == 'show'
+      CANONICAL_QUERY_KEYS.each do |key|
+        value = request.query_parameters[key].to_s
+        next if value.blank?
+        next if key == 'page' && value.to_i <= 1
 
-    locale = params[:locale].presence&.to_s
-    if locale.present? && locale != I18n.default_locale.to_s
-      allowed[:locale] = locale
+        allowed[key] = value
+      end
     end
 
     uri = URI.parse(request.base_url + request.path)
     uri.query = allowed.to_query.presence
     uri.to_s
+  end
+
+  # 2페이지 이상인 목록은 제목에 페이지 번호를 붙여 중복 title 방지
+  def paginated_title(title)
+    return title if action_name == 'show'
+
+    page = request.query_parameters['page'].to_i
+    page > 1 ? "#{title} (#{page}페이지)" : title
+  end
+
+  def normalize_meta_description(text)
+    plain = text.respond_to?(:to_plain_text) ? text.to_plain_text : ActionController::Base.helpers.strip_tags(text.to_s)
+    plain = plain.squish
+    plain = t(:meta_description) if plain.blank?
+    plain.truncate(160, separator: ' ', omission: '…')
+  end
+
+  def absolute_asset_url(url)
+    url = url.to_s
+    return url if url.blank? || url.start_with?('http://', 'https://')
+    return "https:#{url}" if url.start_with?('//')
+
+    "#{request.base_url}#{url.start_with?('/') ? '' : '/'}#{url}"
+  end
+
+  def og_locale
+    case I18n.locale.to_s
+    when 'ko' then 'ko_KR'
+    when 'en' then 'en_US'
+    when 'ja' then 'ja_JP'
+    when 'zh-CN' then 'zh_CN'
+    else I18n.locale.to_s.tr('-', '_')
+    end
   end
 
   def current_ability

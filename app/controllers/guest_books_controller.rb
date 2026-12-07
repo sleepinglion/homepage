@@ -6,6 +6,7 @@ class GuestBooksController < ApplicationController
   # GET /guest_books.json
   def index
     @title=t('activerecord.models.guest_book')
+    @meta_description=t(:meta_description_guest_book)
     @guest_books = GuestBook.order(id: 'desc').page(params[:page]).per(15)
 
     respond_to do |format|
@@ -18,6 +19,7 @@ class GuestBooksController < ApplicationController
   # GET /guest_books/1.json
   def show
     @title = @guest_book.title
+    @meta_description = @guest_book.content
     @comment  = Comment.build_from(@guest_book, current_user, "")
 
     respond_to do |format|
@@ -100,6 +102,13 @@ class GuestBooksController < ApplicationController
 
   def get_gg
     return set_guest_book
+  end
+
+  # 방명록 개별 글은 짧은 인사글 위주의 얇은 콘텐츠라 색인 제외 (링크는 따라감)
+  def seo_noindex?
+    return true if action_name == 'show'
+
+    super
   end
 
   private

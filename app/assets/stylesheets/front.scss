@@ -104,7 +104,7 @@ footer {clear:both;margin:0;padding:0;text-align: center}
 footer div {margin:0.3em 0 0}
 #mom {clear:both;float:left;width:100%;padding:0}
 .page-header {float:left;width:100%;margin:30px 0 2%;padding-bottom:7px;border-bottom:1px solid #ccc}
-.page-header h2 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:#666}
+.page-header h1, .page-header h2 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:#666}
 .page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color: $secondary-bg;border-radius:0.5rem }
 .alert-success {clear:both}
 #sl_ad {clear:both;margin-bottom:1.5rem}
@@ -137,7 +137,8 @@ footer div {margin:0.3em 0 0}
 
 /* header */
 header {position:relative;background:#eee;border-bottom:1px solid var(--bs-border-color)}
-header h1 a.navbar-brand  {display:block;margin:1rem 0 0;padding:0;font-size:2rem;color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1))}
+header .site-title {margin:0 0 .5rem;font-weight:500;line-height:1.2}
+header .site-title a.navbar-brand  {display:block;margin:1rem 0 0;padding:0;font-size:2rem;color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1))}
 header nav { position: relative; z-index: 999; margin:0; padding:0}
 header nav ul {margin: 1rem 0 0}
 header nav li {list-style: none; margin: 0 0 0 20px}
@@ -278,6 +279,13 @@ footer form {position:absolute;top:10px;right:10px}
 #sl_comment_form_layer form textarea {float:left;width:100%;height:60px;margin-bottom:10px}
 
 
+/* comment form */
+.sl-comment-form {clear:both;margin-top:1rem;padding:1rem;background:var(--bs-tertiary-bg);border:1px solid var(--bs-border-color);border-radius:.75rem}
+.sl-comment-form textarea {resize:vertical;min-height:90px}
+.sl-comment-submit {display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.25rem;font-weight:600;border-radius:2rem;box-shadow:0 2px 6px rgba(var(--bs-primary-rgb),.25);transition:transform .15s ease,box-shadow .15s ease}
+.sl-comment-submit:hover {transform:translateY(-1px);box-shadow:0 4px 12px rgba(var(--bs-primary-rgb),.35)}
+.sl-comment-submit:active {transform:translateY(0);box-shadow:0 1px 3px rgba(var(--bs-primary-rgb),.25)}
+
 /* comment_list */
 .sl_comment_list_layer {float:left;width:100%}
 .sl_comment_list_layer .sl_created_at {color:#999;margin-left:20px}
@@ -399,9 +407,9 @@ a.left:active {background-position: -60px 0}
   .container {width: 100%;max-width:none}
   .container>.row {margin-right:0;margin-left:0}
   header {border-bottom:0;margin:0}
-  header h1 {font-size:1.6em}
-  header h1 a:hover {text-decoration:none}
-  header h1 a:active {color:red}
+  header .site-title {font-size:1.6em}
+  header .site-title a:hover {text-decoration:none}
+  header .site-title a:active {color:red}
   #mom {width:100%;margin:0}
   #main {margin:0;padding:0 0 2%;width:100%;border-radius:5px}
   #sl_main_gallery .carousel-inner a.m_nm {margin-right:0}
@@ -428,7 +436,7 @@ a.left:active {background-position: -60px 0}
 
 @media all and (min-width: 768px) and (max-width: 1199px) {
   header {height:8em;background:#f8f8f8}
-  header h1 {margin:0.5em 0 0;padding:0;}
+  header .site-title {margin:0.5em 0 0;padding:0;}
   header nav ul li:first-child {margin-left:0}
   footer {height:5em}
   #mom {margin:-8em 0 -5em;min-height:100%}
@@ -553,12 +561,12 @@ a.left:active {background-position: -60px 0}
 
   /* Keep the existing Bootstrap link color */
   header a.nav-link,
-  header h1 a.navbar-brand {
+  header .site-title a.navbar-brand {
     color: var(--bs-link-color);
   }
 
   header a.nav-link:hover,
-  header h1 a.navbar-brand:hover {
+  header .site-title a.navbar-brand:hover {
     color: var(--bs-link-hover-color);
   }
 
