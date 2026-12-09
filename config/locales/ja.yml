@@ -46,6 +46,7 @@ ja:
   comment_submit : 'コメントする'
   secret_post : '非公開の投稿です。'
   related_posts : '関連記事'
+  theme_toggle: 'テーマ切替'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

@@ -103,6 +103,7 @@ en:
   comment_submit : 'Post comment'
   secret_post : 'This post is private.'
   related_posts : 'Related posts'
+  theme_toggle: 'Toggle theme'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

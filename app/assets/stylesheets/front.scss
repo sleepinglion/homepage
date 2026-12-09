@@ -816,6 +816,7 @@ a.sl-badge:hover {color: var(--bs-primary-text-emphasis); text-decoration: under
   > .btn {align-self: flex-end}
   .pagination {margin: 0}
 }
+#sl_question_index .sl-list-bottom > .btn, #sl_guest_book_index .sl-list-bottom > .btn {align-self: flex-start}
 
 #sl_blog_index .sl_categories {margin-bottom: 1.25rem; gap: .35rem}
 #sl_blog_index .sl_categories .nav-link, #sl_blog_show .sl_categories .nav-link {padding: .35rem .9rem; border-radius: 2rem}
@@ -915,3 +916,17 @@ a.sl-comment-delete:hover {color: var(--bs-danger); text-decoration: underline}
 }
 .sl-post-footer a.btn-secondary, .sl-post-footer a.btn-secondary:hover {color: #fff; text-decoration: none}
 .sl-list-bottom a.btn-primary, .sl-list-bottom a.btn-primary:hover {color: #fff; text-decoration: none}
+
+/* theme toggle (footer) */
+footer .footer-tools {display:flex;align-items:center;justify-content:center}
+.theme-toggle {display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;border:1px solid var(--bs-border-color);border-radius:50%;background:var(--bs-body-bg);color:var(--bs-body-color);box-shadow:0 1px 2px rgba(0,0,0,.08);transition:background-color .2s, transform .2s}
+.theme-toggle:hover {background:var(--bs-tertiary-bg)}
+.theme-toggle:active {transform:scale(0.94)}
+.theme-toggle:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:2px}
+.theme-toggle .icon-sun {color:#f5b301}
+.theme-toggle .icon-moon {display:none;color:#9ec5ff}
+[data-bs-theme="dark"] .theme-toggle .icon-sun {display:none}
+[data-bs-theme="dark"] .theme-toggle .icon-moon {display:block}
+@include media-breakpoint-up(lg) {
+  footer .footer-tools {justify-content:flex-end}
+}

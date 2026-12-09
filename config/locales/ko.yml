@@ -22,6 +22,7 @@ ko:
   change_language : '언어바꾸기'
 
   theme : '모양'
+  theme_toggle: '테마 변경'
   light: '밝은'
   dark: '어두운'
   auto: '자동'

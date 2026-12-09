@@ -88,6 +88,7 @@ zh-CN:
   comment_submit : '发表评论'
   secret_post : '这是私密帖子。'
   related_posts : '相关文章'
+  theme_toggle: '切换主题'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'
