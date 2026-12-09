@@ -83,6 +83,11 @@ zh-CN:
       upload: "업로드"
       delete: "삭제"
 
+  comment_title : '评论'
+  comment_placeholder : '请输入评论'
+  comment_submit : '发表评论'
+  secret_post : '这是私密帖子。'
+  related_posts : '相关文章'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

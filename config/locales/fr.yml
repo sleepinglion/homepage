@@ -53,10 +53,10 @@ fr:
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'
-      previous : '이전'
-      last : '마지막'
-      next : '다음'
-      first : '처음'
+      previous : 'Précédent'
+      last : 'Dernier'
+      next : 'Suivant'
+      first : 'Premier'
 
   date:
     formats:

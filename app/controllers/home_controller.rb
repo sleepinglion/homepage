@@ -3,9 +3,9 @@ class HomeController < ApplicationController
     set_meta_tags canonical: root_url
 
     @notices = Notice.order('id desc').page(0).per(5)
-    @questions = Question.order('id desc').page(0).per(5)
+    @questions = Question.includes(:user).order('id desc').page(0).per(5)
     @galleries = Gallery.order('id desc').page(0).per(6)
-    @blogs = Blog.order('id desc').where('blog_pictures_count>0').page(0).per(6)
+    @blogs = Blog.includes(:blog_picture, :blog_category).order('id desc').where('blog_pictures_count>0').page(0).per(6)
   end
 
   def feed

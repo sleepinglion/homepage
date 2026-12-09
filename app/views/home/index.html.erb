@@ -1,7 +1,85 @@
-<%= render :partial => 'galleries/index' %>
-<%= render :partial => 'blogs/index' %>
-<%= render :partial => 'notices/index' %>
-<%= render :partial => 'questions/index' %>
+<section class="home-section">
+  <div class="home-section-head">
+    <h3><%= t('activerecord.models.gallery') %></h3>
+    <%= link_to "#{t(:link_more)} →", galleries_path, class: 'home-more' %>
+  </div>
+  <div class="row g-2 g-md-3">
+    <% @galleries.each do |gallery| %>
+      <div class="col-4 col-md-2">
+        <%= link_to gallery_path(gallery), class: 'home-photo' do %>
+          <%= image_tag gallery.photo.medium_thumb.url, loading: 'lazy', alt: gallery.title %>
+          <span class="home-photo-caption"><%= gallery.title %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="home-section-head">
+    <h3><%= t('activerecord.models.blog') %></h3>
+    <%= link_to "#{t(:link_more)} →", blogs_path, class: 'home-more' %>
+  </div>
+  <div class="row g-3">
+    <% @blogs.each do |blog| %>
+      <div class="col-6 col-lg-4">
+        <%= link_to blog_path(blog), class: 'home-card' do %>
+          <div class="home-card-img">
+            <%= image_tag blog.blog_picture.picture.large_thumb.url, loading: 'lazy', alt: blog.title %>
+          </div>
+          <div class="home-card-body">
+            <span class="home-card-cat"><%= blog.blog_category.title %></span>
+            <strong class="home-card-title"><%= blog.title %></strong>
+            <time datetime="<%= blog.created_at.iso8601 %>" title="<%= l blog.created_at.to_date, format: :long %>"><%= time_ago_in_words blog.created_at %></time>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <section class="home-board">
+      <div class="home-section-head">
+        <h3><%= t('activerecord.models.notice') %></h3>
+        <%= link_to "#{t(:link_more)} →", notices_path, class: 'home-more' %>
+      </div>
+      <ul class="home-list">
+        <% if @notices.empty? %>
+          <li class="text-muted"><%= t(:no_data) %></li>
+        <% else %>
+          <% @notices.each do |notice| %>
+            <li>
+              <%= link_to notice.title, notice %>
+              <time datetime="<%= notice.created_at.iso8601 %>"><%= time_ago_in_words notice.created_at %></time>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    </section>
+  </div>
+  <div class="col-12 col-lg-6">
+    <section class="home-board">
+      <div class="home-section-head">
+        <h3><%= t('activerecord.models.question') %></h3>
+        <%= link_to "#{t(:link_more)} →", questions_path, class: 'home-more' %>
+      </div>
+      <ul class="home-list">
+        <% if @questions.empty? %>
+          <li class="text-muted"><%= t(:no_data) %></li>
+        <% else %>
+          <% @questions.each do |question| %>
+            <li>
+              <%= link_to question.title, question %>
+              <span class="home-list-name"><%= userName(question, 7) %></span>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    </section>
+  </div>
+</div>
 <% content_for :json_ld do %>
   <%= json_ld_script(json_ld_tag()) %>
 <% end %>

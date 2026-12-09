@@ -7,7 +7,7 @@ class QuestionsController < ApplicationController
     @title = t('activerecord.models.question')
     @meta_description = t(:meta_description_question)
 
-    @questions = Question.order(id:'desc').page(params[:page]).per(15)
+    @questions = Question.includes(:user).order(id:'desc').page(params[:page]).per(15)
 
     respond_to do |format|
       format.html # index.html.erb

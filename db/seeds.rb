@@ -27,145 +27,147 @@ GalleryCategory.create!(id: 4, title: '풍경')
 GalleryCategory.create!(id: 5, title: '기타')
 
 
-GuestBook.create!(id: 1, user_id: 5, title: '응답하라 1997', count: 111, content: '홈페이지가 모뎀시절을 회상하게 하는군요
+GuestBook.create!(id: 1, created_at: '2012-08-15 21:13:42', user_id: 5, title: '응답하라 1997', count: 111, content: '홈페이지가 모뎀시절을 회상하게 하는군요
  응답하라 1997 홈페이지로 이름을 바꾸세요')
-GuestBook.create!(id: 2, user_id: 11, title: '홈페이지 좋네요', count: 119, content: '<p>검색하다가 들어왔는데<br />
+GuestBook.create!(id: 2, created_at: '2012-11-03 14:27:05', user_id: 11, title: '홈페이지 좋네요', count: 119, content: '<p>검색하다가 들어왔는데<br />
  홈페이지 좋네요<br />
  저도 웹프로그래머 일하고 있습니다.<br />
  저도 이런 홈페이지 만들고 싶네요</p>
  ')
-GuestBook.create!(id: 3, user_id: 12, title: '좋네요', count: 109, content: '<p>좋은내용 많이 보고 갑니다.<br />
+GuestBook.create!(id: 3, created_at: '2013-03-21 10:48:31', user_id: 12, title: '좋네요', count: 109, content: '<p>좋은내용 많이 보고 갑니다.<br />
  저와 많은 부분에서 생각이 같네요<br />
  앞으로도 많이 방문할께요~</p>
  ')
-GuestBook.create!(id: 4, user_id: 2, title: '잘보고 갑니다.', count: 115, content: '재미있고 유익한 내용이 많네요
+GuestBook.create!(id: 4, created_at: '2013-09-10 19:02:17', user_id: 2, title: '잘보고 갑니다.', count: 115, content: '재미있고 유익한 내용이 많네요
  자주 방문할께요~')
-GuestBook.create!(id: 5, user_id: 3, title: '좋은홈페이지네요', count: 113, content: '앞으로도 놀러올께요
+GuestBook.create!(id: 5, created_at: '2014-05-02 16:35:54', user_id: 3, title: '좋은홈페이지네요', count: 113, content: '앞으로도 놀러올께요
  계속 업그레이드 해주세요')
-GuestBook.create!(id: 6, user_id: 9, title: '재미있는 글, 씁쓸한 현실 ㅎㅎㅎ', count: 119, content: '쭉 내용을 읽다가 헬조선 ? 이라는 분류의 글들을 보게되었네요.
+GuestBook.create!(id: 6, created_at: '2016-01-12 23:41:08', user_id: 9, title: '재미있는 글, 씁쓸한 현실 ㅎㅎㅎ', count: 119, content: '쭉 내용을 읽다가 헬조선 ? 이라는 분류의 글들을 보게되었네요.
  방명록 쓰고싶어져서 씁니다.
  공감하고 가요~
 
  프로그램 관련 의뢰를 프리로 받아서 하시나요?
  웹디자이너라서 몇가지 의뢰드릴 일이 생길지도 몰라서 혹시나 싶어 글 써봅니다. ')
-GuestBook.create!(id: 7, user_id: 10, title: 'slboard 게시판을 쓰시네요', count: 122, content: '우리나라에 slboard 쓰는데가 싸커라인 뿐인줄 알았는데 의외네요')
-GuestBook.create!(id: 8, user_id: 1, title: '2351235', count: 132, content: '2135235')
+GuestBook.create!(id: 7, created_at: '2016-06-24 13:19:46', user_id: 10, title: 'slboard 게시판을 쓰시네요', count: 122, content: '우리나라에 slboard 쓰는데가 싸커라인 뿐인줄 알았는데 의외네요')
+GuestBook.create!(id: 8, created_at: '2017-02-08 09:05:33', user_id: 1, title: '2351235', count: 132, content: '2135235')
 
 
-Notice.create!(id: 1, user_id: 1, title: '잠자는-사자의 집이 다시 개장했습니다.', content: '그동안 수많은 방문자에 비해서 준비되지 못하였는데 이제 보다 업그레이드된 모습으로 다시 찾아뵙게되었습니다.
+Notice.create!(id: 1, created_at: '2012-03-05 10:12:24', user_id: 1, title: '잠자는-사자의 집이 다시 개장했습니다.', content: '그동안 수많은 방문자에 비해서 준비되지 못하였는데 이제 보다 업그레이드된 모습으로 다시 찾아뵙게되었습니다.
 잠자는-사자와 소통하는 공간으로 계속 많은 이용바랍니다.')
-Notice.create!(id: 2, user_id: 1, title: '잠자는-사자의 집 계속적인 업데이트', content: '<p>웹프로그래머 잠자는-사자의 집을 찾아주신 여러분께 감사드립니다.</p>
+Notice.create!(id: 2, created_at: '2012-09-17 22:41:09', user_id: 1, title: '잠자는-사자의 집 계속적인 업데이트', content: '<p>웹프로그래머 잠자는-사자의 집을 찾아주신 여러분께 감사드립니다.</p>
  <p>이제는 한시적인 업데이트가 아닌 계속적인 업데이트로 매일매일 달라지고 있으니</p>
  <p>자주자주 방문해주세요~~</p>
  <p>최고의 콘텐츠로 여러분께 기쁨되는 홈페이지가 되겠습니다.</p>')
-Notice.create!(id: 3, user_id: 1, title: '이제 검색어만 치면 잠자는사자의 집에 올수 있어요', content: '<p>검색엔진에서 &quot;웹프로그래머 잠자는사자&quot;로 들어오세요</p><p>앞으로도 더욱 많은 발전을 이루겠습니다.</p>')
-Notice.create!(id: 4, user_id: 1, title: '잠자는-사자의 집 다시 업그레이드 오픈했습니다', content: '<p>호스팅 문제로 한동안 중단되었던 잠자는-사자의 집이 다시 오픈했습니다.&nbsp;</p>
+Notice.create!(id: 3, created_at: '2013-02-04 21:33:47', user_id: 1, title: '이제 검색어만 치면 잠자는사자의 집에 올수 있어요', content: '<p>검색엔진에서 &quot;웹프로그래머 잠자는사자&quot;로 들어오세요</p><p>앞으로도 더욱 많은 발전을 이루겠습니다.</p>')
+Notice.create!(id: 4, created_at: '2026-01-13 20:05:38', user_id: 1, title: '잠자는-사자의 집 다시 업그레이드 오픈했습니다', content: '<p>호스팅 문제로 한동안 중단되었던 잠자는-사자의 집이 다시 오픈했습니다.&nbsp;</p>
  <p>그동안 홈페이지를 방문했다가 접속하지 못하셨던 수만명의 방문자들에게 불편을 끼쳐드려서 죄송합니다.</p>
  <p>이제 다시는 그런일이 없도록 계속적인 서비스를 제공하겠습니다</p>
  ')
 
-Question.create!(id: 1, user_id: 13, title: '사장님 사이트제작 문의드립니다', count: 110, content: '사이트제작문제로문의드립니다 가격은 상의해서맞추기로하구요
+Question.create!(id: 1, created_at: '2012-07-10 15:22:40', user_id: 13, title: '사장님 사이트제작 문의드립니다', count: 110, content: '사이트제작문제로문의드립니다 가격은 상의해서맞추기로하구요
  연동을할건데 예를들어 1사이트 2사이트가있다면 2사이트에 회원이 입력한코드를 1사이트에서 자동으로 작성되게 연동하는겁니다 테스트 도메인잇으니 연락주세요!')
-Question.create!(id: 2, user_id: 8, title: '쇼핑몰 옵션 부분...', count: 116, content: '카페24에서 쇼핑몰은 만들었느데요,
+Question.create!(id: 2, created_at: '2013-04-18 11:03:12', user_id: 8, title: '쇼핑몰 옵션 부분...', count: 116, content: '카페24에서 쇼핑몰은 만들었느데요,
  상품 옵션 선택부분에서
  "가로X세로=추가금액"의 형식의 옵션을 쓰고 싶어서요...
  프로그램 변경이 필요한것 같아 문의 드립니다.^^')
-Question.create!(id: 3, user_id: 7, title: '웹프로그래머가 되려고 하는데요', count: 122, content: '웹프로그래머가 되려고 하는데
+Question.create!(id: 3, created_at: '2014-02-25 20:47:58', user_id: 7, title: '웹프로그래머가 되려고 하는데요', count: 122, content: '웹프로그래머가 되려고 하는데
  뭐 부터 공부하면 좋을까요?
  앞으로 진로를 어떻게 해야할지도 문의드립니다')
-Question.create!(id: 4, user_id: 2, title: '홈페이지 분석의뢰', count: 111, content: '홈페이지 분석을 하고 싶습니다
+Question.create!(id: 4, created_at: '2015-08-07 17:31:26', user_id: 2, title: '홈페이지 분석의뢰', count: 111, content: '홈페이지 분석을 하고 싶습니다
  홈피는 인터파크 홈페이지이고 한페이지 입니다
  분석에 필요한 시간과 금액을 알고싶습니다')
-Question.create!(id: 5, user_id: 4, title: '임민야옹', count: 115, content: '잘살아라')
+Question.create!(id: 5, created_at: '2016-11-30 22:16:09', user_id: 4, title: '임민야옹', count: 115, content: '잘살아라')
 
 
 
 
-Gallery.create!(id: 1, gallery_category_id: 2, title:'벌서는 짬순이',photo: File.open(Rails.root.join("public", "images","gallery","dog.jpg")), content: '아무데나 오줌싸서 혼나는 짬순이
+Gallery.create!(id: 1, created_at: '2011-11-25 22:45:27', gallery_category_id: 2, title:'벌서는 짬순이',photo: File.open(Rails.root.join("public", "images","gallery", "jjamsuni-dog-scolded.webp")), content: '아무데나 오줌싸서 혼나는 짬순이
  이놈! 아무데나 오줌싸~!!')
-Gallery.create!(id: 2, gallery_category_id: 4, title:'소양호(양구)',photo: File.open(Rails.root.join("public", "images","gallery", "soyangho.jpg")), content: '양구에서 찍은 평화로운 소양호 모습')
-Gallery.create!(id: 3, gallery_category_id: 4, title:'소양호(양구)',photo: File.open(Rails.root.join("public", "images","gallery", "soyangho2.jpg")), content: '양구에서 본 평화로운 소양호수')
-Gallery.create!(id: 4, gallery_category_id: 4, title:'소양댐',photo: File.open(Rails.root.join("public", "images","gallery", "soyangho3.jpg")), content: '소양댐에서 펼쳐진 산들')
-Gallery.create!(id: 5, gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaek_mountains.jpg")), content: '파란하늘의 가을날')
-Gallery.create!(id: 6, gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaek_mountains2.jpg")), content: '태백산 중턱에서 보이는 풍경')
-Gallery.create!(id: 7, gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaek_mountains3.jpg")), content: '태백산에서 보이는 풍경')
-Gallery.create!(id: 8, gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaek_mountains4.jpg")), content: '태백산에서 보이는 풍경, 푸른하늘')
-Gallery.create!(id: 9, gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaek_mountains5.jpg")), content: '태백산에서 보이는 풍경')
-Gallery.create!(id: 10, gallery_category_id: 2, title:'칠보산 청설모',photo: File.open(Rails.root.join("public", "images","gallery", "red_squirrel.jpg")), content: '칠보산 정상에서 만나 청설모
+Gallery.create!(id: 2, created_at: '2011-11-30 14:00:00', gallery_category_id: 4, title:'소양호(양구)',photo: File.open(Rails.root.join("public", "images","gallery", "soyang-lake-yanggu-1.webp")), content: '양구에서 찍은 평화로운 소양호 모습')
+Gallery.create!(id: 3, created_at: '2011-12-05 14:00:00', gallery_category_id: 4, title:'소양호(양구)',photo: File.open(Rails.root.join("public", "images","gallery", "soyang-lake-yanggu-2.webp")), content: '양구에서 본 평화로운 소양호수')
+Gallery.create!(id: 4, created_at: '2011-12-10 14:00:00', gallery_category_id: 4, title:'소양댐',photo: File.open(Rails.root.join("public", "images","gallery", "soyang-dam-mountain-view.webp")), content: '소양댐에서 펼쳐진 산들')
+Gallery.create!(id: 5, created_at: '2011-12-14 14:00:00', gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-mountain-autumn-2011-1.webp")), content: '파란하늘의 가을날')
+Gallery.create!(id: 6, created_at: '2011-12-19 14:00:00', gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-mountain-autumn-2011-2.webp")), content: '태백산 중턱에서 보이는 풍경')
+Gallery.create!(id: 7, created_at: '2011-12-24 14:00:00', gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-mountain-autumn-2011-3.webp")), content: '태백산에서 보이는 풍경')
+Gallery.create!(id: 8, created_at: '2011-12-28 14:00:00', gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-mountain-autumn-2011-4.webp")), content: '태백산에서 보이는 풍경, 푸른하늘')
+Gallery.create!(id: 9, created_at: '2012-01-02 14:00:00', gallery_category_id: 4, title:'2011년 가을, 태백산',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-mountain-autumn-2011-5.webp")), content: '태백산에서 보이는 풍경')
+Gallery.create!(id: 10, created_at: '2012-01-07 14:00:00', gallery_category_id: 2, title:'칠보산 청설모',photo: File.open(Rails.root.join("public", "images","gallery", "red-squirrel-chilbosan-summit.webp")), content: '칠보산 정상에서 만나 청설모
  사람 무서워하지도 않네')
-Gallery.create!(id: 11, gallery_category_id: 2, title:'칠보산에서 만난 청설모',photo: File.open(Rails.root.join("public", "images","gallery", "red_squirrel2.jpg")), content: '먹을거 안주니 가버리는 청설모')
-Gallery.create!(id: 12, gallery_category_id: 2, title:'짬순이',photo: File.open(Rails.root.join("public", "images","gallery", "dog_in_house.jpg")), content: '집에 들어가서 대가리만 내민 짬순이')
-Gallery.create!(id: 13, gallery_category_id: 2, title:'짬순이 새끼들',photo: File.open(Rails.root.join("public", "images","gallery", "puppy.jpg")), content: '짬순이 새끼들인 땡글, 식혜 , 장군, 멍군')
-Gallery.create!(id: 14, gallery_category_id: 2, title:'개집 탈출을 시도하는 개새끼',photo: File.open(Rails.root.join("public", "images","gallery", "puppy2.jpg")), content: '탈출하는 짬순이 새끼, 누구일까? ')
-Gallery.create!(id: 15, gallery_category_id: 2, title:'멍군이와 동네산책',photo: File.open(Rails.root.join("public", "images","gallery", "dog_go.jpg")), content: '귀여운 멍군이와 동네 산책 풍경')
-Gallery.create!(id: 16, gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "waitan.jpg")), content: '상하이 와이탄 야경')
-Gallery.create!(id: 17, gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "waitan2.jpg")), content: '상하이 와이탄 야경')
-Gallery.create!(id: 18, gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai.jpg")), content: '상하이 와이탄 야경')
-Gallery.create!(id: 19, gallery_category_id: 3, title:'우는 모습도 너무나 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "crying_baby.jpg")), content: '우는 모습도 너무나 귀여운 내 아들 주영이입니다.')
-Gallery.create!(id: 20, gallery_category_id: 4, title:'상하이 길거리 모습',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai_street_1.jpg")), content: '숙소에서 본 상하이 길거리 모습')
-Gallery.create!(id: 21, gallery_category_id: 4, title:'상하이 길거리 모습',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai_street_2.jpg")), content: '숙소에서 바라본 상하이 길거리 풍경')
-Gallery.create!(id: 22, gallery_category_id: 4, title:'끝없이 이어져있는 상하이 빌딩',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai_building.jpg")), content: '끝없이 이어져있는 상하이 빌딩들의 모습')
-Gallery.create!(id: 23, gallery_category_id: 4, title:'태백산 계곡',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan.jpg")), content: '맑은 물의 푸르른 태백산 계곡')
-Gallery.create!(id: 24, gallery_category_id: 4, title:'칠보산 정상에서',photo: File.open(Rails.root.join("public", "images","gallery", "chilbosan.jpg")), content: '칠보산 정상에서 내려다본 모습, 금방이라도 비올꺼 같네')
-Gallery.create!(id: 25, gallery_category_id: 4, title:'눈덮인 호매실동',photo: File.open(Rails.root.join("public", "images","gallery", "homaesil.jpg")), content: '눈덮인 호매실 논밭과 저멀리 광교산 모습')
-Gallery.create!(id: 26, gallery_category_id: 4, title:'눈덮인 호매실동',photo: File.open(Rails.root.join("public", "images","gallery", "homaesil_2.jpg")), content: '눈덮인 호매실 논밭과 저멀리 광교산 모습')
-Gallery.create!(id: 27, gallery_category_id: 3, title:'낮잠자는 나와 아들',photo: File.open(Rails.root.join("public", "images","gallery", "i_and_baby.jpg")), content: '주말에 꿈나라를 헤메이고 있는 나와 아들')
-Gallery.create!(id: 28, gallery_category_id: 3, title:'천사의 자는 모습인 내 아들 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "sleeping_baby.jpg")), content: '내아들 주영이, 잘때는 천사  울때는..... ㅜ.ㅜ')
-Gallery.create!(id: 29, gallery_category_id: 3, title:'목욕하기 싫은 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "crying_baby2.jpg")), content: '나 목욕하기 싫어......  으아아아앙~~~')
-Gallery.create!(id: 30, gallery_category_id: 3, title:'보행기에 앉아있는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby.jpg")), content: '보행기에 앉아있는 주영이')
-Gallery.create!(id: 31, gallery_category_id: 3, title:'주먹올리고 잠자는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "sleeping_baby.jpg")), content: '주먹쥐고 손올리고 자는 우리 주영이
+Gallery.create!(id: 11, created_at: '2012-01-11 14:00:00', gallery_category_id: 2, title:'칠보산에서 만난 청설모',photo: File.open(Rails.root.join("public", "images","gallery", "red-squirrel-chilbosan-2.webp")), content: '먹을거 안주니 가버리는 청설모')
+Gallery.create!(id: 12, created_at: '2012-01-16 14:00:00', gallery_category_id: 2, title:'짬순이',photo: File.open(Rails.root.join("public", "images","gallery", "jjamsuni-dog-in-doghouse.webp")), content: '집에 들어가서 대가리만 내민 짬순이')
+Gallery.create!(id: 13, created_at: '2012-01-21 14:00:00', gallery_category_id: 2, title:'짬순이 새끼들',photo: File.open(Rails.root.join("public", "images","gallery", "jjamsuni-puppies.webp")), content: '짬순이 새끼들인 땡글, 식혜 , 장군, 멍군')
+Gallery.create!(id: 14, created_at: '2012-01-25 14:00:00', gallery_category_id: 2, title:'개집 탈출을 시도하는 개새끼',photo: File.open(Rails.root.join("public", "images","gallery", "puppy-escaping-doghouse.webp")), content: '탈출하는 짬순이 새끼, 누구일까? ')
+Gallery.create!(id: 15, created_at: '2012-01-30 14:00:00', gallery_category_id: 2, title:'멍군이와 동네산책',photo: File.open(Rails.root.join("public", "images","gallery", "walking-with-dog-munggun.webp")), content: '귀여운 멍군이와 동네 산책 풍경')
+Gallery.create!(id: 16, created_at: '2012-02-04 14:00:00', gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-bund-night-view-1.webp")), content: '상하이 와이탄 야경')
+Gallery.create!(id: 17, created_at: '2012-02-08 14:00:00', gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-bund-night-view-2.webp")), content: '상하이 와이탄 야경')
+Gallery.create!(id: 18, created_at: '2012-02-13 14:00:00', gallery_category_id: 4, title:'상하이 와이탄 야경',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-bund-night-view-3.webp")), content: '상하이 와이탄 야경')
+Gallery.create!(id: 19, created_at: '2012-02-18 14:00:00', gallery_category_id: 3, title:'우는 모습도 너무나 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-crying-with-tears.webp")), content: '우는 모습도 너무나 귀여운 내 아들 주영이입니다.')
+Gallery.create!(id: 20, created_at: '2012-02-22 14:00:00', gallery_category_id: 4, title:'상하이 길거리 모습',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-street-view-1.webp")), content: '숙소에서 본 상하이 길거리 모습')
+Gallery.create!(id: 21, created_at: '2012-02-27 14:00:00', gallery_category_id: 4, title:'상하이 길거리 모습',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-street-view-2.webp")), content: '숙소에서 바라본 상하이 길거리 풍경')
+Gallery.create!(id: 22, created_at: '2012-03-03 14:00:00', gallery_category_id: 4, title:'끝없이 이어져있는 상하이 빌딩',photo: File.open(Rails.root.join("public", "images","gallery", "shanghai-skyline-buildings.webp")), content: '끝없이 이어져있는 상하이 빌딩들의 모습')
+Gallery.create!(id: 23, created_at: '2012-03-08 14:00:00', gallery_category_id: 4, title:'태백산 계곡',photo: File.open(Rails.root.join("public", "images","gallery", "taebaeksan-valley-clear-water.webp")), content: '맑은 물의 푸르른 태백산 계곡')
+Gallery.create!(id: 24, created_at: '2012-03-12 14:00:00', gallery_category_id: 4, title:'칠보산 정상에서',photo: File.open(Rails.root.join("public", "images","gallery", "chilbosan-mountain-summit-view.webp")), content: '칠보산 정상에서 내려다본 모습, 금방이라도 비올꺼 같네')
+Gallery.create!(id: 25, created_at: '2012-03-17 14:00:00', gallery_category_id: 4, title:'눈덮인 호매실동',photo: File.open(Rails.root.join("public", "images","gallery", "snow-covered-homaesil-dong-1.webp")), content: '눈덮인 호매실 논밭과 저멀리 광교산 모습')
+Gallery.create!(id: 26, created_at: '2012-03-22 14:00:00', gallery_category_id: 4, title:'눈덮인 호매실동',photo: File.open(Rails.root.join("public", "images","gallery", "snow-covered-homaesil-dong-2.webp")), content: '눈덮인 호매실 논밭과 저멀리 광교산 모습')
+Gallery.create!(id: 27, created_at: '2012-03-26 14:00:00', gallery_category_id: 3, title:'낮잠자는 나와 아들',photo: File.open(Rails.root.join("public", "images","gallery", "father-and-son-napping.webp")), content: '주말에 꿈나라를 헤메이고 있는 나와 아들')
+Gallery.create!(id: 28, created_at: '2012-03-31 14:00:00', gallery_category_id: 3, title:'천사의 자는 모습인 내 아들 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-sleeping-like-angel.webp")), content: '내아들 주영이, 잘때는 천사  울때는..... ㅜ.ㅜ')
+Gallery.create!(id: 29, created_at: '2012-04-05 14:00:00', gallery_category_id: 3, title:'목욕하기 싫은 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-crying-before-bath.webp")), content: '나 목욕하기 싫어......  으아아아앙~~~')
+Gallery.create!(id: 30, created_at: '2012-04-09 14:00:00', gallery_category_id: 3, title:'보행기에 앉아있는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-in-baby-walker.webp")), content: '보행기에 앉아있는 주영이')
+Gallery.create!(id: 31, created_at: '2012-04-14 14:00:00', gallery_category_id: 3, title:'주먹올리고 잠자는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-sleeping-with-fists-up.webp")), content: '주먹쥐고 손올리고 자는 우리 주영이
  팔 안아프니?')
-Gallery.create!(id: 32, gallery_category_id: 3, title:'엉덩이도 너무 예뻐',photo: File.open(Rails.root.join("public", "images","gallery", "baby_hip.jpg")), content: '엉덩이까지 너무 예쁜 우리 주영이')
-Gallery.create!(id: 33, gallery_category_id: 3, title:'너무 섹시한 우리 주영이 엉덩이',photo: File.open(Rails.root.join("public", "images","gallery", "baby_hip2.jpg")), content: '거부할수 없는 매력의 무한 섹시 엉덩이')
-Gallery.create!(id: 34, gallery_category_id: 3, title:'천사같은 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby_smile1.jpg")), content: '너무 예쁘고 귀여운 우리 주영이 100일 사진
+Gallery.create!(id: 32, created_at: '2012-04-19 14:00:00', gallery_category_id: 3, title:'엉덩이도 너무 예뻐',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-cute-bottom.webp")), content: '엉덩이까지 너무 예쁜 우리 주영이')
+Gallery.create!(id: 33, created_at: '2012-04-23 14:00:00', gallery_category_id: 3, title:'너무 섹시한 우리 주영이 엉덩이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-cute-bottom-2.webp")), content: '거부할수 없는 매력의 무한 섹시 엉덩이')
+Gallery.create!(id: 34, created_at: '2012-04-28 14:00:00', gallery_category_id: 3, title:'천사같은 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-100th-day-photo-1.webp")), content: '너무 예쁘고 귀여운 우리 주영이 100일 사진
  천사사진이 따로 없네?')
-Gallery.create!(id: 35, gallery_category_id: 3, title:'귀여운 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby_smile2.jpg")), content: '예쁘고 귀여운 우리 주영이 100일 사진 두번째')
-Gallery.create!(id: 36, gallery_category_id: 3, title:'상반신 노출!!  주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby_smile3.jpg")), content: '너무나 매력적인 노출
+Gallery.create!(id: 35, created_at: '2012-05-03 14:00:00', gallery_category_id: 3, title:'귀여운 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-100th-day-photo-2.webp")), content: '예쁘고 귀여운 우리 주영이 100일 사진 두번째')
+Gallery.create!(id: 36, created_at: '2012-05-07 14:00:00', gallery_category_id: 3, title:'상반신 노출!!  주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-100th-day-photo-3.webp")), content: '너무나 매력적인 노출
  예쁘고 귀여운 우리 주영이 100일 사진 세번째')
-Gallery.create!(id: 37, gallery_category_id: 3, title:'흰옷의 천사, 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby_smile4.jpg")), content: '흰옷의 천사
+Gallery.create!(id: 37, created_at: '2012-05-12 14:00:00', gallery_category_id: 3, title:'흰옷의 천사, 주영이 100일 사진',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-100th-day-photo-4.webp")), content: '흰옷의 천사
  예쁘고 귀여운 우리 주영이 100일 사진 네번째')
-Gallery.create!(id: 38, gallery_category_id: 3, title:'눈물 가득 엉엉 우는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "crying_baby.jpg")), content: '빨개진 얼굴 눈물 가득 엉엉 우는 주영이
+Gallery.create!(id: 38, created_at: '2012-05-17 14:00:00', gallery_category_id: 3, title:'눈물 가득 엉엉 우는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-crying-with-tears.webp")), content: '빨개진 얼굴 눈물 가득 엉엉 우는 주영이
  뭐가 그리 서럽니?')
-Gallery.create!(id: 39, gallery_category_id: 3, title:'보행기에서 노는 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby1.jpg")), content: '보행이에서 숟가락 물고 노는 귀여운 주영이입니다.')
-Gallery.create!(id: 40, gallery_category_id: 2, title:'잠자는 멍군 형제들',photo: File.open(Rails.root.join("public", "images","gallery", "cute_4dogs.jpg")), content: '떙글, 식혜, 장군, 멍군
+Gallery.create!(id: 39, created_at: '2012-05-22 14:00:00', gallery_category_id: 3, title:'보행기에서 노는 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-playing-in-walker.webp")), content: '보행이에서 숟가락 물고 노는 귀여운 주영이입니다.')
+Gallery.create!(id: 40, created_at: '2012-05-26 16:37:57', gallery_category_id: 2, title:'잠자는 멍군 형제들',photo: File.open(Rails.root.join("public", "images","gallery", "sleeping-four-puppy-siblings.webp")), content: '떙글, 식혜, 장군, 멍군
  다시 다 같이 모였으면 좋겠네')
-Gallery.create!(id: 41, gallery_category_id: 2, title:'모여서 누어있는 멍군형제들',photo: File.open(Rails.root.join("public", "images","gallery", "cute_4dogs2.jpg")), content: '귀여운 땡글, 식혜, 장군, 멍군')
-Gallery.create!(id: 42, gallery_category_id: 2, title:'끼어자는 새끼',photo: File.open(Rails.root.join("public", "images","gallery", "sleeping_dog.jpg")), content: '그렇게 끼어자니 편하니?? ㅎㅎ
+Gallery.create!(id: 41, created_at: '2012-06-18 20:12:54', gallery_category_id: 2, title:'모여서 누어있는 멍군형제들',photo: File.open(Rails.root.join("public", "images","gallery", "four-puppy-siblings-lying-together.webp")), content: '귀여운 땡글, 식혜, 장군, 멍군')
+Gallery.create!(id: 42, created_at: '2012-09-06 14:00:00', gallery_category_id: 2, title:'끼어자는 새끼',photo: File.open(Rails.root.join("public", "images","gallery", "puppy-sleeping-squeezed-in.webp")), content: '그렇게 끼어자니 편하니?? ㅎㅎ
  끼어서 정신없이 자는 귀여운 새끼')
-Gallery.create!(id: 43, gallery_category_id: 2, title:'엎드려 있는 장군이',photo: File.open(Rails.root.join("public", "images","gallery", "puppy.jpg")), content: '보고싶은 장군이')
-Gallery.create!(id: 44, gallery_category_id: 2, title:'멍자',photo: File.open(Rails.root.join("public", "images","gallery", "cute_dog.jpg")), content: '멍군이 자식 멍자')
-Gallery.create!(id: 45, gallery_category_id: 2, title:'귀여운 멍군이',photo: File.open(Rails.root.join("public", "images","gallery", "cute_dog1.jpg")), content: '멍군이 진짜 귀엽네 ㅎㅎ')
-Gallery.create!(id: 46, gallery_category_id: 2, title:'귀여운 짬순이 새끼',photo: File.open(Rails.root.join("public", "images","gallery", "cute_puppy.jpg")), content: '나온지 얼마 안된 귀여운 짬순이 새끼')
-Gallery.create!(id: 47, gallery_category_id: 2, title:'멍군이와 짬순이',photo: File.open(Rails.root.join("public", "images","gallery", "dogs.jpg")), content: '귀여운 멍군이와 짬순이')
-Gallery.create!(id: 48, gallery_category_id: 4, title:'아름다운 가을날 단풍',photo: File.open(Rails.root.join("public", "images","gallery", "red_and_yellow.jpg")), content: '햇빛좋고 날좋은 가을날 아름다운 단풍')
-Gallery.create!(id: 49, gallery_category_id: 4, title:'장안문',photo: File.open(Rails.root.join("public", "images","gallery", "jangan_gate.jpg")), content: '수원 화성의 정문 장안문입니다.')
-Gallery.create!(id: 50, gallery_category_id: 2, title:'엄마 염소와 새끼염소',photo: File.open(Rails.root.join("public", "images","gallery", "goat.jpg")), content: '염소')
-Gallery.create!(id: 51, gallery_category_id: 3, title:'귀여운 주영이 잔디밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung.jpg")), content: '날 좋은날 잔디밭의 즐거운 주영이')
+Gallery.create!(id: 43, created_at: '2012-11-24 14:00:00', gallery_category_id: 2, title:'엎드려 있는 장군이',photo: File.open(Rails.root.join("public", "images","gallery", "jjamsuni-puppies.webp")), content: '보고싶은 장군이')
+Gallery.create!(id: 44, created_at: '2013-02-11 14:00:00', gallery_category_id: 2, title:'멍자',photo: File.open(Rails.root.join("public", "images","gallery", "mungja-puppy.webp")), content: '멍군이 자식 멍자')
+Gallery.create!(id: 45, created_at: '2013-05-01 14:43:41', gallery_category_id: 2, title:'귀여운 멍군이',photo: File.open(Rails.root.join("public", "images","gallery", "cute-dog-munggun.webp")), content: '멍군이 진짜 귀엽네 ㅎㅎ')
+Gallery.create!(id: 46, created_at: '2014-03-05 14:00:00', gallery_category_id: 2, title:'귀여운 짬순이 새끼',photo: File.open(Rails.root.join("public", "images","gallery", "newborn-jjamsuni-puppy.webp")), content: '나온지 얼마 안된 귀여운 짬순이 새끼')
+Gallery.create!(id: 47, created_at: '2015-01-08 14:00:00', gallery_category_id: 2, title:'멍군이와 짬순이',photo: File.open(Rails.root.join("public", "images","gallery", "munggun-and-jjamsuni-dogs.webp")), content: '귀여운 멍군이와 짬순이')
+Gallery.create!(id: 48, created_at: '2015-11-12 12:18:01', gallery_category_id: 4, title:'아름다운 가을날 단풍',photo: File.open(Rails.root.join("public", "images","gallery", "autumn-maple-leaves.webp")), content: '햇빛좋고 날좋은 가을날 아름다운 단풍')
+Gallery.create!(id: 49, created_at: '2015-10-27 18:28:01', gallery_category_id: 4, title:'장안문',photo: File.open(Rails.root.join("public", "images","gallery", "suwon-hwaseong-janganmun-gate.webp")), content: '수원 화성의 정문 장안문입니다.')
+Gallery.create!(id: 50, created_at: '2015-07-27 19:19:40', gallery_category_id: 2, title:'엄마 염소와 새끼염소',photo: File.open(Rails.root.join("public", "images","gallery", "mother-goat-and-baby-goat.webp")), content: '염소')
+Gallery.create!(id: 51, created_at: '2015-10-24 16:27:47', gallery_category_id: 3, title:'귀여운 주영이 잔디밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-lawn-sunny-day.webp")), content: '날 좋은날 잔디밭의 즐거운 주영이')
 
 
-Gallery.create!(id: 52, gallery_category_id: 4, title:'수원화성 야경',photo: File.open(Rails.root.join("public", "images","gallery", "hwasung.jpg")), content: '수원화성의 아름다운 야경모습')
-Gallery.create!(id: 53, gallery_category_id: 4, title:'수원 시내 풍경1',photo: File.open(Rails.root.join("public", "images","gallery", "suwon.jpg")), content: '팔달산에서 본 수원풍경')
-Gallery.create!(id: 54, gallery_category_id: 4, title:'수원 시내 풍경2',photo: File.open(Rails.root.join("public", "images","gallery", "suwon2.jpg")), content: '팔달산에서 본 수원풍경')
-Gallery.create!(id: 55, gallery_category_id: 4, title:'화성 방화수류정',photo: File.open(Rails.root.join("public", "images","gallery", "hwasung2.jpg")), content: '화성 방화수류정의 모습')
-Gallery.create!(id: 56, gallery_category_id: 4, title:'수원화성',photo: File.open(Rails.root.join("public", "images","gallery", "hwasung3.jpg")), content: '용연에서 본 수원화성')
-Gallery.create!(id: 57, gallery_category_id: 3, title:'귀여운 주영이 도청에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung3.jpg")), content: '2015년 햇빛좋은 가을, 도청에서 귀여운 주영이 모습')
-Gallery.create!(id: 58, gallery_category_id: 3, title:'환하게 웃는 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung_smile.jpg")), content: '환하게 웃는 귀여운 주영이, 천사가 따로 없네')
-Gallery.create!(id: 59, gallery_category_id: 4, title:'눈내린 장안공원',photo: File.open(Rails.root.join("public", "images","gallery", "snow.jpg")), content: '눈내린 아침의 장안공원의 모습니다')
-Gallery.create!(id: 60, gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "cute_juyoung.jpg")), content: '풀밭에서 천사같은 주영이')
+Gallery.create!(id: 52, created_at: '2015-10-21 20:55:46', gallery_category_id: 4, title:'수원화성 야경',photo: File.open(Rails.root.join("public", "images","gallery", "suwon-hwaseong-fortress-night-view.webp")), content: '수원화성의 아름다운 야경모습')
+Gallery.create!(id: 53, created_at: '2015-10-27 12:37:31', gallery_category_id: 4, title:'수원 시내 풍경1',photo: File.open(Rails.root.join("public", "images","gallery", "suwon-city-view-from-paldalsan-1.webp")), content: '팔달산에서 본 수원풍경')
+Gallery.create!(id: 54, created_at: '2015-10-27 12:37:27', gallery_category_id: 4, title:'수원 시내 풍경2',photo: File.open(Rails.root.join("public", "images","gallery", "suwon-city-view-from-paldalsan-2.webp")), content: '팔달산에서 본 수원풍경')
+Gallery.create!(id: 55, created_at: '2014-05-10 18:33:13', gallery_category_id: 4, title:'화성 방화수류정',photo: File.open(Rails.root.join("public", "images","gallery", "hwaseong-banghwasuryujeong-pavilion.webp")), content: '화성 방화수류정의 모습')
+Gallery.create!(id: 56, created_at: '2014-05-10 18:33:37', gallery_category_id: 4, title:'수원화성',photo: File.open(Rails.root.join("public", "images","gallery", "suwon-hwaseong-fortress-from-yongyeon-pond.webp")), content: '용연에서 본 수원화성')
+Gallery.create!(id: 57, created_at: '2015-10-24 16:21:03', gallery_category_id: 3, title:'귀여운 주영이 도청에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-at-gyeonggi-provincial-office-autumn.webp")), content: '2015년 햇빛좋은 가을, 도청에서 귀여운 주영이 모습')
+Gallery.create!(id: 58, created_at: '2016-01-16 17:16:39', gallery_category_id: 3, title:'환하게 웃는 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-bright-smile.webp")), content: '환하게 웃는 귀여운 주영이, 천사가 따로 없네')
+Gallery.create!(id: 59, created_at: '2015-12-03 08:37:23', gallery_category_id: 4, title:'눈내린 장안공원',photo: File.open(Rails.root.join("public", "images","gallery", "snowy-morning-jangan-park.webp")), content: '눈내린 아침의 장안공원의 모습니다')
+Gallery.create!(id: 60, created_at: '2016-05-07 15:35:27', gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-grass-field-1.webp")), content: '풀밭에서 천사같은 주영이')
 
 
-Gallery.create!(id: 61, gallery_category_id: 3, title:'잠자는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "sleeping_juyoung2.jpg")), content: '평화로운 낮잠을 즐기는 주영이')
-Gallery.create!(id: 62, gallery_category_id: 3, title:'미끄럼틀 타고 내려온 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "slide_juyoung.jpg")), content: '미끄럼틀 타고 내려온 주영이')
-Gallery.create!(id: 63, gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "cute_juyoung2.jpg")), content: '주영이 풀밭에서')
-Gallery.create!(id: 64, gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "cute_juyoung3.jpg")), content: '주영이 풀밭에서')
-Gallery.create!(id: 65, gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "cute_juyoung4.jpg")), content: '귀주영이 풀밭에서')
-Gallery.create!(id: 66, gallery_category_id: 3, title:'귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "cute_juyoung5.jpg")), content: '귀여운 주영이')
-Gallery.create!(id: 67, gallery_category_id: 3, title:'멋있고 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "cool_juyoung.jpg")), content: '그냥 찍어도 모델같은 멋있고 귀여운 주영이')
-Gallery.create!(id: 68, gallery_category_id: 1, title:'놀이터에서 고양이랑',photo: File.open(Rails.root.join("public", "images","gallery", "with_cat.jpg")), content: '동네놀이터에서 고양이랑
+Gallery.create!(id: 61, created_at: '2016-07-02 17:44:09', gallery_category_id: 3, title:'잠자는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-peaceful-nap.webp")), content: '평화로운 낮잠을 즐기는 주영이')
+Gallery.create!(id: 62, created_at: '2016-02-08 16:00:46', gallery_category_id: 3, title:'미끄럼틀 타고 내려온 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-slide.webp")), content: '미끄럼틀 타고 내려온 주영이')
+Gallery.create!(id: 63, created_at: '2016-05-07 15:40:26', gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-grass-field-2.webp")), content: '주영이 풀밭에서')
+Gallery.create!(id: 64, created_at: '2016-05-07 15:41:08', gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-grass-field-3.webp")), content: '주영이 풀밭에서')
+Gallery.create!(id: 65, created_at: '2016-05-07 15:40:11', gallery_category_id: 3, title:'주영이 풀밭에서',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-on-grass-field-4.webp")), content: '귀주영이 풀밭에서')
+Gallery.create!(id: 66, created_at: '2017-02-19 10:51:46', gallery_category_id: 3, title:'귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "cute-juyoung.webp")), content: '귀여운 주영이')
+Gallery.create!(id: 67, created_at: '2018-02-23 14:00:00', gallery_category_id: 3, title:'멋있고 귀여운 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "cool-juyoung-model-pose.webp")), content: '그냥 찍어도 모델같은 멋있고 귀여운 주영이')
+Gallery.create!(id: 68, created_at: '2019-02-26 14:49:59', gallery_category_id: 1, title:'놀이터에서 고양이랑',photo: File.open(Rails.root.join("public", "images","gallery", "playing-with-cat-at-playground.webp")), content: '동네놀이터에서 고양이랑
  고양이도 종호를 너무 좋아해요')
-Gallery.create!(id: 69, gallery_category_id: 3, title:'백운호수에서 멋있는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "cool_juyoung2.jpg")), content: '백운호수에서 멋있는 주영이')
-Gallery.create!(id: 70, gallery_category_id: 1, title:'선자령에서 멋진 종호',photo: File.open(Rails.root.join("public", "images","gallery", "snow_mountain.jpg")), content: '선자령에서 멋진 종호')
-Gallery.create!(id: 71, gallery_category_id: 4, title:'구봉도에서 본 낙조지는 영흥도',photo: File.open(Rails.root.join("public", "images","gallery", "gubongdo.jpg")), content: '구봉도에서 본 낙조지는 영흥도')
+Gallery.create!(id: 69, created_at: '2024-02-12 13:59:31', gallery_category_id: 3, title:'백운호수에서 멋있는 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "juyoung-at-baegun-lake.webp")), content: '백운호수에서 멋있는 주영이')
+Gallery.create!(id: 70, created_at: '2024-02-16 16:34:29', gallery_category_id: 1, title:'선자령에서 멋진 종호',photo: File.open(Rails.root.join("public", "images","gallery", "snowy-seonjaryeong-mountain-hiking.webp")), content: '선자령에서 멋진 종호')
+Gallery.create!(id: 71, created_at: '2024-01-16 17:44:39', gallery_category_id: 4, title:'구봉도에서 본 낙조지는 영흥도',photo: File.open(Rails.root.join("public", "images","gallery", "sunset-over-yeongheungdo-from-gubongdo.webp")), content: '구봉도에서 본 낙조지는 영흥도')
+Gallery.create!(id: 72, created_at: '2012-05-24 14:00:00', gallery_category_id: 3, title:'서럽게 우는 아기 주영이',photo: File.open(Rails.root.join("public", "images","gallery", "baby-juyoung-crying-3.webp")), content: '눈물 한 방울 흘리며 서럽게 우는 아기 주영이')
+Gallery.create!(id: 73, created_at: '2012-06-20 14:00:00', gallery_category_id: 2, title:'바닥에 쭉 뻗은 하얀 강아지',photo: File.open(Rails.root.join("public", "images","gallery", "white-puppy-stretched-out-on-floor.webp")), content: '마룻바닥에 배 깔고 쭉 뻗어버린 하얀 강아지')
 
 
 
@@ -175,7 +177,7 @@ BlogCategory.create!(id: 3, title: '헬조선')
 BlogCategory.create!(id: 4, title: '환경')
 
 
-Blog.create!(id: 1, blog_category_id: 1, user_id: 1, title:'공포의 요로결석, 해방되다', description: '생성될때부터 나를 괴롭히던 요로결석, 속시원하게 밖에 나오다',tag_list: '요로결석',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "stone_3.jpg"))},
+Blog.create!(id: 1, created_at: '2013-06-12 22:14:08', blog_category_id: 1, user_id: 1, title:'공포의 요로결석, 해방되다', description: '생성될때부터 나를 괴롭히던 요로결석, 속시원하게 밖에 나오다',tag_list: '요로결석',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "stone_3.jpg"))},
              content: '
 <p>2013년 봄날이였습니다.</p>
 
@@ -308,7 +310,7 @@ Blog.create!(id: 1, blog_category_id: 1, user_id: 1, title:'공포의 요로결�
  <p>&quot;물은 생명이다&quot;</p>')
 
 
-Blog.create!(id: 2, blog_category_id: 1, user_id: 1, title:'맛있는 중국라면', description: '상하이에 있을때 먹던 맛있는 중국라면(마라라면)',tag_list: '라면,마라,중국,중국라면,마라라면,중화요리',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "ramen.jpg"))},
+Blog.create!(id: 2, created_at: '2013-07-03 20:31:45', blog_category_id: 1, user_id: 1, title:'맛있는 중국라면', description: '상하이에 있을때 먹던 맛있는 중국라면(마라라면)',tag_list: '라면,마라,중국,중국라면,마라라면,중화요리',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "ramen.jpg"))},
 content: '<p>중국의 먹을것은 그야말로 무궁무진하지만 오늘은 한국인들도 좋아하는 라면입니다.</p>
 
 <p>면요리는 중국이 원조이면서 그 방대함 또한 따를수 있는 나라가 없지요</p>
@@ -365,7 +367,7 @@ content: '<p>중국의 먹을것은 그야말로 무궁무진하지만 오늘은
 ')
 
 
-Blog.create!(id: 3, blog_category_id: 1, user_id: 1, title:'중국 두부요리', description: '중국의 대표적인 두부요리인 마파두부와 취두부',tag_list: '두부,마파두부,취두부,중화요리',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "chui.jpg"))},
+Blog.create!(id: 3, created_at: '2013-07-24 21:05:12', blog_category_id: 1, user_id: 1, title:'중국 두부요리', description: '중국의 대표적인 두부요리인 마파두부와 취두부',tag_list: '두부,마파두부,취두부,중화요리',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "chui.jpg"))},
 content: '<p>먹어도 먹어도 맛있는 두부</p>
 
 <p>콩으로 어떻게 이렇게 맛있는것을 만들었는지 지금 생각해도 대단하다고 밖에 생각이 안됩니다.</p>
@@ -472,7 +474,7 @@ content: '<p>먹어도 먹어도 맛있는 두부</p>
 <p>마파두부와 취두부였습니다.</p>
 ')
 
-Blog.create!(id: 4, blog_category_id: 1, user_id: 1, title:'과일의 황제 두리안', description: '환상적인 과일, 두리안을 소개합니다.',tag_list: '두리안,과일',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "durian.jpg"))},
+Blog.create!(id: 4, created_at: '2013-08-17 15:42:37', blog_category_id: 1, user_id: 1, title:'과일의 황제 두리안', description: '환상적인 과일, 두리안을 소개합니다.',tag_list: '두리안,과일',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "durian.jpg"))},
 content: '<p>여러 과일을 좋아하는 나이지만</p>
 
 <p>두리안이라는 과일은 얼핏 듣기는 했지만 신경쓰지 않고 살아왔었지요</p>
@@ -523,7 +525,7 @@ content: '<p>여러 과일을 좋아하는 나이지만</p>
 
 <p>지구상에는 이보다 맛있는 과일은 없을 듯 합니다.</p>')
 
-Blog.create!(id: 5, blog_category_id: 1, user_id: 1, title:'중국 유자', description: '크기와 달콤함이 일품인 중국 유자',tag_list: '유자,과일',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "yuzi.jpg"))},
+Blog.create!(id: 5, created_at: '2013-09-08 19:26:51', blog_category_id: 1, user_id: 1, title:'중국 유자', description: '크기와 달콤함이 일품인 중국 유자',tag_list: '유자,과일',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "yuzi.jpg"))},
 content: '<p>우리말과 똑같은 유자(귤)라고 하지만</p>
 <p>우리나라에는 없는 유자입니다</p>
 <p>&nbsp;</p>
@@ -543,7 +545,7 @@ content: '<p>우리말과 똑같은 유자(귤)라고 하지만</p>
 <p>이때는 힘들게 껍질깐 보람이 느껴집니다</p>
 <p>달콤한 속살은 저 한통도 다 먹게 하지요</p>')
 
-Blog.create!(id: 6, blog_category_id: 3, user_id: 1, title:'주민등록번호 빨리 폐기해야',tag_list: '주민등록번호', description: '정보유출로 문제가 더욱더 드러난 주민번호, 주민번호를 당연히 있어야 하는것으로 아는 한국인들',
+Blog.create!(id: 6, created_at: '2013-10-15 23:11:04', blog_category_id: 3, user_id: 1, title:'주민등록번호 빨리 폐기해야',tag_list: '주민등록번호', description: '정보유출로 문제가 더욱더 드러난 주민번호, 주민번호를 당연히 있어야 하는것으로 아는 한국인들',
 content: '<p>나이를 먹고 주민등록증을 만들러 갔을때 지문 열 손가락을 찍어야 했다.</p>
 <p>어린 나이였지만 아주 기분이 좋지 않았다.</p>
 <p>&nbsp;</p>
@@ -570,7 +572,7 @@ content: '<p>나이를 먹고 주민등록증을 만들러 갔을때 지문 열 
 <p>&nbsp;</p>
 <p><span xss="removed"><span xss="removed">주민등록번호 폐지</span>!!!!</span> 뿐이다</p>')
 
-Blog.create!(id: 7, blog_category_id: 3, user_id: 1, title:'우리는 불심검문 거부할수 있는 권리가 있습니다.',tag_list: '불심검문,거부', description: '과거에도 지금도 시행되고 있는 불심검문!!  응하지 않아도 되요',
+Blog.create!(id: 7, created_at: '2013-11-06 21:48:29', blog_category_id: 3, user_id: 1, title:'우리는 불심검문 거부할수 있는 권리가 있습니다.',tag_list: '불심검문,거부', description: '과거에도 지금도 시행되고 있는 불심검문!!  응하지 않아도 되요',
 content: '<p>당하기만 해도 기분 더러워지는 불심검문</p>
 <p>경찰이 행사할수 있는 당연한 권리인줄 알았더니</p>
 <p>거부하고 싶으면 거부해도 되는거였어요</p>
@@ -583,7 +585,7 @@ content: '<p>당하기만 해도 기분 더러워지는 불심검문</p>
 <p>편하게 쉬는 사람들 깨우면서 뭐하던 짓거리인지</p>
  <p>참 대단하던 시절이네요</p>')
 
-Blog.create!(id: 8, blog_category_id: 3, user_id: 1, title:'누가 나 찍으라고 했어??!!!',tag_list: 'CCTV,거부', description: '길거리에 계속 늘어가는 CCTV, 나는 네가 지난 여름에 한일을 알고 있다.',
+Blog.create!(id: 8, created_at: '2013-12-02 22:37:15', blog_category_id: 3, user_id: 1, title:'누가 나 찍으라고 했어??!!!',tag_list: 'CCTV,거부', description: '길거리에 계속 늘어가는 CCTV, 나는 네가 지난 여름에 한일을 알고 있다.',
 content: '<p>범죄 예방을&nbsp; 위한다는 명목으로 늘어가는 CCTV</p>
 <p>안보를 위해서는 사생활 침해는 해도 된다고?</p>
 <p>10손가락 지문 다 찍어놓고도 모자르냐??</p>
@@ -598,7 +600,7 @@ content: '<p>범죄 예방을&nbsp; 위한다는 명목으로 늘어가는 CCTV<
 <p>그냥 화장실, 목욕탕, 침실 다 CCTV로 도배해라.</p>
 <p>나도 집 앞에 CCTV나 설치해서 CCTV보고 있을 놈들의 심정을 한번 느껴봐야겠다.</p>')
 
-Blog.create!(id: 9, blog_category_id: 3, user_id: 1, title:'사는게 힘들어도 살자, 자살은 절대 안돼~!!!',tag_list: 'CCTV,거부', description: '사는게 힘들어도 살자, 자살공화국에서 사는법',
+Blog.create!(id: 9, created_at: '2014-01-09 01:12:43', blog_category_id: 3, user_id: 1, title:'사는게 힘들어도 살자, 자살은 절대 안돼~!!!',tag_list: 'CCTV,거부', description: '사는게 힘들어도 살자, 자살공화국에서 사는법',
 content: '<p><br />
 남자의 30대 중반이 행복도가 가장 떨어진다고 한다는 조사 결과는 참 맞는것 같습니다.</p>
 <p>&nbsp;</p>
@@ -633,7 +635,7 @@ content: '<p><br />
 <p>&nbsp;</p>
 <p>전우들아 매일 40명 이상씩 전사하는 자살공화국에서도 죽지말고 살자!!</p>')
 
-Blog.create!(id: 10, blog_category_id: 3, user_id: 1, title:'고등학교 한자수업이 없다네요!!??',tag_list: '한자,망국', description: '고등학교 한자수업이 없다네요!!??',
+Blog.create!(id: 10, created_at: '2014-01-23 20:54:06', blog_category_id: 3, user_id: 1, title:'고등학교 한자수업이 없다네요!!??',tag_list: '한자,망국', description: '고등학교 한자수업이 없다네요!!??',
 content: '<p>교육이 어떻게 되려고 그러나요?</p>
 <p>한자(漢字) 한자(一字)도 모르는 아이들이 커서 중국,일본,대만,동남아 사람들과 무엇을 할 수 있을까요??</p>
 <p>&nbsp;</p>
@@ -652,7 +654,7 @@ content: '<p>교육이 어떻게 되려고 그러나요?</p>
 <br />
 문제 생기니깐 하는 꼴이라고는...... 한자수업도 문제 생겨야지나 다시 생기겠지요</p>')
 
-Blog.create!(id: 11, blog_category_id: 3, user_id: 1, title:'빨갱이 찾는 웃긴놈들의 특징',tag_list: '한자,망국', description: '가진것도 없는 놈들이 왜 빨갱이를 찾어? ',
+Blog.create!(id: 11, created_at: '2014-02-07 22:19:38', blog_category_id: 3, user_id: 1, title:'빨갱이 찾는 웃긴놈들의 특징',tag_list: '한자,망국', description: '가진것도 없는 놈들이 왜 빨갱이를 찾어? ',
 content: '<p>어짜피 빨갱이 세상으로 바뀌어도 달라질 것 없는 하층민들이라는거~~</p>
 <p>개뿔 가진것도 없는것들이 무슨 빨갱이를 그리 찾는지??</p>
 <p>&nbsp;</p>
@@ -662,7 +664,7 @@ content: '<p>어짜피 빨갱이 세상으로 바뀌어도 달라질 것 없는 
 <p>&nbsp;</p>
 <p>반면 가진것좀 있는 사람들은 저런 저질단어 안쓰지(하지만 이런 상황을 보며 미소짓고 있겠지)</p>')
 
-Blog.create!(id: 12, blog_category_id: 1, user_id: 1, title:'에너지(전기)문제 해결책은 원자력뿐',tag_list: '에너지,전기,원자력', description: '전기를 지금처럼 쓰려면 원자력 발전소외엔 대안 없음,  아님 전기 사용을 줄이는 방법이 있지만 고통이 따르기 때문에 사람들이 거부, 결국 원자력 밖에.....',
+Blog.create!(id: 12, created_at: '2014-02-21 21:03:57', blog_category_id: 1, user_id: 1, title:'에너지(전기)문제 해결책은 원자력뿐',tag_list: '에너지,전기,원자력', description: '전기를 지금처럼 쓰려면 원자력 발전소외엔 대안 없음,  아님 전기 사용을 줄이는 방법이 있지만 고통이 따르기 때문에 사람들이 거부, 결국 원자력 밖에.....',
 content: '
 <p>이번에 정부에서 원전을 예정보다 많은 7기 추가한다고 하는군요.<br />
 이건 잘하는거라고 생각합니다. (사실 저는 더 많이(20기 추가) 필요하다고 생각합니다만)<br />
@@ -691,7 +693,7 @@ content: '
 허상은 결국 없어지기 마련입니다.&nbsp; 혹시나 대체에너지 관련주식 가진사람들은 참고하시고요<br />
 저는 2번도 정말 좋다고 생각하지만 인간의 속성상 1번으로 가는수 밖에 없지요</p>')
 
-Blog.create!(id: 13, blog_category_id: 3, user_id: 1, title:'존대말 없는 세상 좋은 세상',tag_list: '존대말,시비', description: '존대말 없는 세상 좋은 세상~~   시비걸기 용도의 존대말, 안 그래도 사는거 피곤한데.... 이런거 까지',
+Blog.create!(id: 13, created_at: '2014-03-06 23:28:14', blog_category_id: 3, user_id: 1, title:'존대말 없는 세상 좋은 세상',tag_list: '존대말,시비', description: '존대말 없는 세상 좋은 세상~~   시비걸기 용도의 존대말, 안 그래도 사는거 피곤한데.... 이런거 까지',
 content: '<p>사람과 사람이 만나 서로 소통하는것은 너무나 중요하지요?</p>
 <p>하지만 사람과 사람 사이의 벽은 정말 넘을수 없는 경우도 많습니다.</p>
 <p>이런것을 없애서 서로 소통하는 세상이 아름다운 곳이지요</p>
@@ -709,7 +711,7 @@ content: '<p>사람과 사람이 만나 서로 소통하는것은 너무나 중�
 <p><span><span>검색에서 (뉴스)선택 검색어 = 반말 시비 살인 로 검색~~</span></span></p>
 <p><span><span>하루에 이런걸로 몇명씩 죽어나가는지.....</span></span></p>')
 
-Blog.create!(id: 14, blog_category_id: 3, user_id: 1, title:'임금체불로 노동부 갔다왔어요',tag_list: '임금체불', description: '임금체불도 열받는데 내 돈 받으려고 노동부에 4시간 왔다갔다. 진짜 혈압오르네',
+Blog.create!(id: 14, created_at: '2014-03-19 18:45:22', blog_category_id: 3, user_id: 1, title:'임금체불로 노동부 갔다왔어요',tag_list: '임금체불', description: '임금체불도 열받는데 내 돈 받으려고 노동부에 4시간 왔다갔다. 진짜 혈압오르네',
 content: '<p>사장의 준다 준다하는 말장난에 놀아나 3개월이 지나고서야 노동부 진정을 넣고 처리를 기다렸다.</p>
 <p>그런데 이건 뭐 처리가 되는건지 마는건지 아무런 소식이 없다.</p>
 <p>쇠파이프 들고서 직접 회사로 찾아가야되나, 칼도 가져갈까 말까 이런 저런 생각이 많아졌다.</p>
@@ -730,7 +732,7 @@ content: '<p>사장의 준다 준다하는 말장난에 놀아나 3개월이 지
 <p>체불하는 사업주중에서 진짜로 사정이 어려워서 못주는 경우는 10%나 될까?</p>
 <p>처벌을 높여서 이런일이 없어야겠다.</p>')
 
-Blog.create!(id: 15, blog_category_id: 3, user_id: 1, title:'임금체불로 생각해본 자본가 때려잡기',tag_list: '임금체불,혁명,자본가', description: '노동자 우습게 아는 자본가들 혼좀 나야되는데 우리나라에서 그런일은 몇세기동안은 없을듯 하다',
+Blog.create!(id: 15, created_at: '2014-03-27 22:51:09', blog_category_id: 3, user_id: 1, title:'임금체불로 생각해본 자본가 때려잡기',tag_list: '임금체불,혁명,자본가', description: '노동자 우습게 아는 자본가들 혼좀 나야되는데 우리나라에서 그런일은 몇세기동안은 없을듯 하다',
 content: '<p>임금체불 당하다보니 여러 생각이 머리에 스친다.</p>
 <p>법자체가 자본가들 위주로 되어있는 물렁한 법이니 노동자들 우습게 알고 임금체불을 하는것이다.</p>
 <p>그럼 왜 우리나라는 사장(자본가)들이 노동자를 우습게 여길까?</p>
@@ -759,7 +761,7 @@ content: '<p>임금체불 당하다보니 여러 생각이 머리에 스친다.<
 <p>하루빨리 노동자들이 뭉쳐서 복지향상을 꾀해야되는데 자본가 당에 투표하는 노동자들을 보면 노동자로 사는 앞날이 캄캄하다.</p>
 <p>이나라에서 노동자로 복지를 찾느니 빨리 자본가가 되어서 우스운 노동자들 무시하며 행복하게 사는게 훨씬 가능성 있는 이야기이다.</p>')
 
-Blog.create!(id: 16, blog_category_id: 1, user_id: 1, title:'조경기능사 배우는중', description: '조경기능사 공부하는중이에요, 풀과 나무로 세상의 풍경을 만드는 기술,직업이 있다니~~  참 놀랍고 좋네요 ',
+Blog.create!(id: 16, created_at: '2014-04-05 20:16:33', blog_category_id: 1, user_id: 1, title:'조경기능사 배우는중', description: '조경기능사 공부하는중이에요, 풀과 나무로 세상의 풍경을 만드는 기술,직업이 있다니~~  참 놀랍고 좋네요 ',
 content: '<p>임금체불로 회사 그만두고 쉬는동안 배우고 있는 조경기능사</p>
 <p>조경의 새로운 세계에 입문하고 있습니다.</p>
 <p>그 동안 보아왔던 나무나 바위 풀과 시설물의 배치가 왜 그렇게 되어있는지 알게되었어요</p>
@@ -769,7 +771,7 @@ content: '<p>임금체불로 회사 그만두고 쉬는동안 배우고 있는 �
 <p>다행이 필기는 쉽게 합격할듯 하네요</p>
 <p>실기도 열심히해서 합격하고 더욱 더 공부해봐야겠네요</p>')
 
-Blog.create!(id: 17, blog_category_id: 1, user_id: 1, title:'토렌트 좋네요', description: '말로만 듣던 토렌트, 사용해보니 왜 토렌트 토렌트 하는지 알겠네요',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "qb_newbanner.jpg"))},
+Blog.create!(id: 17, created_at: '2014-04-12 23:39:47', blog_category_id: 1, user_id: 1, title:'토렌트 좋네요', description: '말로만 듣던 토렌트, 사용해보니 왜 토렌트 토렌트 하는지 알겠네요',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "qb_newbanner.jpg"))},
 content: '<p>요즘엔 뭘 다운받아도 그리 듣거나 볼 시간도 없고 해서</p>
 <p>당나귀 쓴이후로 P2P파일공유 프로그램은 처음 써봤습니다.</p>
 <p>처음에는 약간 개념이 잡히지 않아서 어려워 보였는데</p>
@@ -794,7 +796,7 @@ content: '<p>요즘엔 뭘 다운받아도 그리 듣거나 볼 시간도 없고
 <p>저는 그래서 영화나 음악은 거의 안 받습니다.</p>
 <p>그럼 뭐 받냐고요??&nbsp; ......</p>')
 
-Blog.create!(id: 18, blog_category_id: 1, user_id: 1, title:'시험보고 오는중에 봄날풍경',tag_list: '임금체불,시험,봄날', description: '임금체불로 우울한 중에도 시험보고 오던길에 눈부신 봄날, 너무 날씨가 좋아 더 우울해지는 봄날이였습니다.',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "road_side1.jpg"))},
+Blog.create!(id: 18, created_at: '2014-04-20 17:22:05', blog_category_id: 1, user_id: 1, title:'시험보고 오는중에 봄날풍경',tag_list: '임금체불,시험,봄날', description: '임금체불로 우울한 중에도 시험보고 오던길에 눈부신 봄날, 너무 날씨가 좋아 더 우울해지는 봄날이였습니다.',blog_picture_attributes: { picture: File.open(Rails.root.join("public", "images", "blog", "road_side1.jpg"))},
 content: '<p>그 동안 공부했던 조경기능사 시험을 보러가려 했습니다.</p>
 <p>집에서 나와서 구운동입구에서부터 한일전산고까지 가야되는데</p>
 <p>11시 까지 입실을 남겨두고 지금은 10시 30분</p>
@@ -828,7 +830,7 @@ content: '<p>그 동안 공부했던 조경기능사 시험을 보러가려 했�
 <p>&nbsp;</p>
 <p>이렇게 봄날은 간다</p>')
 
-Blog.create!(id: 19, blog_category_id: 1, user_id: 1, title:'요로결석 예방,치료에 좋은것',tag_list: '요로결석', description: '최악의 고통을 예방, 치료하기위한 방법 모음',
+Blog.create!(id: 19, created_at: '2014-04-24 21:58:31', blog_category_id: 1, user_id: 1, title:'요로결석 예방,치료에 좋은것',tag_list: '요로결석', description: '최악의 고통을 예방, 치료하기위한 방법 모음',
 content: '<p>최악의 고통 요로결석</p>
 <p>미리미리 예방하는게 최고지요?</p>
 <p>&nbsp;</p>
@@ -862,7 +864,7 @@ content: '<p>최악의 고통 요로결석</p>
 <p>저의 경험에서도 맥주먹고 걸려서 맥주먹고 나왔습니다.</p>
 <p>맥주도 많이 줄이는게 좋겠습니다.</p>')
 
-Blog.create!(id: 20, blog_category_id: 3, user_id: 1, title:'정원있는집에 사는게 당연한건데',tag_list: '정원', description: '외국이나 드라마에 나오는 정원은 한국인에게는 꿈일 뿐인가?',
+Blog.create!(id: 20, created_at: '2014-04-28 22:07:44', blog_category_id: 3, user_id: 1, title:'정원있는집에 사는게 당연한건데',tag_list: '정원', description: '외국이나 드라마에 나오는 정원은 한국인에게는 꿈일 뿐인가?',
 content: '<p>조경을 배우기 전에도 왜 우리나라는 미국영화에 나오는 사람들처럼 정원을 가지고 살지 못할까?</p>
 <p>라는 생각을 많이 했었는데 조경을 배우다 보니 다시 그 생각이 떠오른다.</p>
 <p>우리나라에서도 정원이 나오긴 한다.</p>
@@ -878,7 +880,7 @@ content: '<p>조경을 배우기 전에도 왜 우리나라는 미국영화에 �
 <p>등장인물들이 현관에서 입구까지 갈때 나오는 앞뜰, 쉬거나 식사를 하는데로 나오는 안뜰</p>
 <p>저뜰들이 다 있는 아니 최소 안뜰과 앞뜰이 있는 집에서 살고 싶다</p>')
 
-Blog.create!(id: 21, blog_category_id: 3, user_id: 1, title:'5월 1일 노동절, 근로자의 날 X',tag_list: '노동자의 날,노동자', description: '노동자로 사는 우리에게 무슨 의미를 가지는 날일까요?(자본가들 꺼져)',
+Blog.create!(id: 21, created_at: '2014-05-01 10:34:18', blog_category_id: 3, user_id: 1, title:'5월 1일 노동절, 근로자의 날 X',tag_list: '노동자의 날,노동자', description: '노동자로 사는 우리에게 무슨 의미를 가지는 날일까요?(자본가들 꺼져)',
 content: '<p>노동자로 사는 우리에게 노동절은 어떤 의미일까요?</p>
 <p>노동절이라고 하면 먼가 공산주의적인 느낌을 받으면서 꺼려하는 사람들이 많은데</p>
 <p>노동절은 공산주의 국가들이 세워지기도 전인 1880년대에</p>
@@ -900,7 +902,7 @@ content: '<p>노동자로 사는 우리에게 노동절은 어떤 의미일까�
 <p>노동자들이 뭉쳐서 대항하지 않는한 자본가들은 우리가 죽어가던 말던 다시 우리를 20시간씩 부려먹을겁니다.</p>
 <p>노동절을 맞아 16~20시간 일하던 그들의 고통과 총칼 앞에서도 이런 불의에 맞서 싸운 그들의 용기를 생각해봐야겠습니다.</p>')
 
-Blog.create!(id: 22, blog_category_id: 2, user_id: 1, title:'마운트곡스 파산으로본 차세대 통화(돈) 비트코인', description: '차세대 통화(돈) 비트코인의 내용과 미래',
+Blog.create!(id: 22, created_at: '2014-05-08 21:41:52', blog_category_id: 2, user_id: 1, title:'마운트곡스 파산으로본 차세대 통화(돈) 비트코인', description: '차세대 통화(돈) 비트코인의 내용과 미래',
 content: '<p>비트코인 최대 거래소인 마운트곡스가 파산했습니다.</p>
 <p>이는 급성장하던 비트코인의 최대악재로 평가되며 비트코인의 미래도 불투명하게 만들고 있습니다.</p>
 <p>그럼 비트코인은 어떤 것일까부터 알아보기로 하겠습니다.</p>
@@ -928,7 +930,7 @@ content: '<p>비트코인 최대 거래소인 마운트곡스가 파산했습니
 <p>예전 금으로 바꿔주던 지폐 쓰던 사람들이 금으로 안바꿔 준다고 했을때의 충격과 비슷하기 때문일것 입니다.</p>
 <p>이런 사람들의 충격을 넘어서서 비트코인이 지폐를 대체할수 있을지 기대가 됩니다.</p>')
 
-Blog.create!(id: 23, blog_category_id: 1, user_id: 1, title:'주영이 목욕시키기', description: '우리 애기목욕시키는 모습입니다. 변신과정~',
+Blog.create!(id: 23, created_at: '2014-05-18 19:13:27', blog_category_id: 1, user_id: 1, title:'주영이 목욕시키기', description: '우리 애기목욕시키는 모습입니다. 변신과정~',
 content: '<p>우리 예쁜 주영이를 목욕시켰어요</p>
 <p>&nbsp;</p>
 <p><img alt="" class="img-responsive" src="https://jedaeroweb.blob.core.windows.net/sleepinglion/ckeditor/pictures/38/content_content_baby01.jpg" /></p>
@@ -948,7 +950,7 @@ content: '<p>우리 예쁜 주영이를 목욕시켰어요</p>
 <p>&nbsp;</p>
 <p>이렇게 오늘도 주영이는 목욕을 마쳤습니다.</p>')
 
-Blog.create!(id: 24, blog_category_id: 1, user_id: 1, title:'반려동물 잃어버리면 이 사이트 찾아보세요', description: '반려동물 잃어버리면 찾거나 입양할수 있는 사이트 소개 - http://www.animal.go.kr ',
+Blog.create!(id: 24, created_at: '2014-06-03 20:49:11', blog_category_id: 1, user_id: 1, title:'반려동물 잃어버리면 이 사이트 찾아보세요', description: '반려동물 잃어버리면 찾거나 입양할수 있는 사이트 소개 - http://www.animal.go.kr ',
 content: '<p>반려동물 없어지면 정말 슬프지요?</p>
 <p>저도 몇 번 집나간 우리 멍멍이들이 돌아오지 않았습니다.</p>
 <p>예전에도 그런적이 있어서 이번에 멍멍이들이 나갔을때는 잃어버렸나보다 그냥 포기하려고 했는데</p>
@@ -961,7 +963,7 @@ content: '<p>반려동물 없어지면 정말 슬프지요?</p>
 <p>이런 좋은 제도가 있는지도 모르고 하마터면 포기 할 뻔 했습니다.</p>
 <p>포기하지 말고 이 사이트를 이용해서 가족을 찾아보세요</p>')
 
-Blog.create!(id: 25, blog_category_id: 2, user_id: 1, title:'국회의원 무보수 근무?? 다른것도 좀 생각하길...', description: '국회의원이야기만 나오면 말 나오는 국회의원 무보수 근무, 좀 다른것도 생각하세요',
+Blog.create!(id: 25, created_at: '2014-06-21 22:25:36', blog_category_id: 2, user_id: 1, title:'국회의원 무보수 근무?? 다른것도 좀 생각하길...', description: '국회의원이야기만 나오면 말 나오는 국회의원 무보수 근무, 좀 다른것도 생각하세요',
 content: '<p>국회의원이 동네북이라도 되는지 심심하면 나오는</p>
 <p>국회의원 명예직, 무보수를 이야기하는 하나는 알고 둘을 모르는 사람들</p>
 <p>국회의원 돈 많이 주고 특권 많이 주는거는 비리 저지르지 말라고 그러는건데</p>
@@ -972,13 +974,13 @@ content: '<p>국회의원이 동네북이라도 되는지 심심하면 나오는
 <p>그런식이라면 선거때 그냥 돈 뿌리는것도 인정하는게 어떨지??</p>
 <p>= 실제 고대 로마에선 저런식으로 했지요(돈 뿌리고, 명예직으로 부자만 국회의원 하고요~)</p>')
 
-Blog.create!(id: 26, blog_category_id: 1, user_id: 1, title:'처음으로 로또 당첨되었어요', description: '로또 당첨되었어요, 비록 5만원 짜리지만 기분 좋네요',
+Blog.create!(id: 26, created_at: '2014-07-13 18:02:59', blog_category_id: 1, user_id: 1, title:'처음으로 로또 당첨되었어요', description: '로또 당첨되었어요, 비록 5만원 짜리지만 기분 좋네요',
 content: '<p>처음으로 로또 당첨되었어요</p>
 <p>그동안 많이 사지도 않았었지만 죽어라고 안되었는데 되니깐 기분 좋네요</p>
 <p>수동 3개, 자동 2개 했는데 수동은 다 피해가네요?.... 으으.....</p>
 <p>2개만 더 되었으면 인생역전인데 그런일은 언제나 있으려나?</p>')
 
-Blog.create!(id: 27, blog_category_id: 3, user_id: 1,
+Blog.create!(id: 27, created_at: '2014-09-15 21:17:23', blog_category_id: 3, user_id: 1,
              title:'담배값 인상, 건강정책이 아니라 서민 증세입니다',
              tag_list: '담배값인상, 담배세, 간접세, 서민증세, 조세정책',
              description: '담배값 인상은 국민건강이라는 명분을 내세웠지만, 실제로는 서민 부담이 큰 대표적 간접세 인상에 가깝습니다.',
@@ -1019,7 +1021,7 @@ Blog.create!(id: 27, blog_category_id: 3, user_id: 1,
 <p>결국 핵심은 간단합니다. 정말 국민건강이 목적이라면, 세금만 올릴 것이 아니라 공정한 조세구조와 실질적인 금연 지원이 함께 가야 합니다. 그렇지 않다면 담배값 인상은 건강정책이 아니라, 가장 만만한 사람들부터 부담시키는 방식의 증세로 보일 수밖에 없습니다.</p>
 ')
 
-Blog.create!(id: 28, blog_category_id: 1, user_id: 1, title:'무서운 중독성 게임 OpenTTD', description: '예전의 추억을 떠올리며 했던게임, 몇시간 동안 다른 세상으로 감',
+Blog.create!(id: 28, created_at: '2014-10-11 23:44:08', blog_category_id: 1, user_id: 1, title:'무서운 중독성 게임 OpenTTD', description: '예전의 추억을 떠올리며 했던게임, 몇시간 동안 다른 세상으로 감',
 content: '<p>오랜만에 OpenTTD를 했습니다.</p>
 <p>잠깐 하려고 시작했지만........</p>
 <p>시작과 동시에 몇시간 동안은 가만히 앉아서 이것만 했네요.</p>
@@ -1029,7 +1031,7 @@ content: '<p>오랜만에 OpenTTD를 했습니다.</p>
 <p>이렇게 무서운 중독성 OpenTTD</p>
 <p>함부로 키면 안되겠습니다.</p>')
 
-Blog.create!(id: 29, blog_category_id: 1, user_id: 1, title:'맛있는 건과류들', description: '세상에는 정말 맛있는 과일,건과류가 정말 많아요',
+Blog.create!(id: 29, created_at: '2014-11-08 16:38:41', blog_category_id: 1, user_id: 1, title:'맛있는 건과류들', description: '세상에는 정말 맛있는 과일,건과류가 정말 많아요',
 content: '<p>세상에는 정말 맛있는 과일,건과류가 많다.</p>
 <p>그중에서도 건과류를 보면 어렸을때 부터 땅콩은 참 많이 먹었다.</p>
 <p>땅콩은 심심할때도 언제나 먹기도 좋고 맛도 좋다.</p>
@@ -1101,7 +1103,7 @@ content: '<p>세상에는 정말 맛있는 과일,건과류가 많다.</p>
 <p>맛있는 건과류~~</p>
 <p>다른 비싼 건과류들도 싸져서 마음껏 먹었으면 좋겠다.</p>')
 
-Blog.create!(id: 30, blog_category_id: 3, user_id: 1, title:'화낼 노(怒)의 뜻', description: '노예의 현재 심정',
+Blog.create!(id: 30, created_at: '2014-12-04 22:09:15', blog_category_id: 3, user_id: 1, title:'화낼 노(怒)의 뜻', description: '노예의 현재 심정',
 content: '<p>화낼 노(怒)자를 보면 노예 노(奴)와 마음 심(心)이 더해진 자이다.</p>
              <p>즉 노예의 현재 마음상태를 나타는 글자로 바로 화남,울분을 뜻한다.</p>
              <p>너무나 잘 이해되는 글자이다.</p>
@@ -1109,7 +1111,7 @@ content: '<p>화낼 노(怒)자를 보면 노예 노(奴)와 마음 심(心)이 
              <p>그나마 나는 노예(奴)임을 자각하고 살아가니 노예(奴)인지도 모르고 사는 놈들을 보며 위안을 삼아야지</p>
 <p>근데 그렇다고 달라지는것은 없다.  그저 마음속에 怒만 쌓여가고 있다</p>')
 
-Blog.create!(id: 31, blog_category_id: 3, user_id: 1, title:'카톡 빨리 망했으면 좋겠다', description: '개떡같은 카톡 쓰지마요~~',
+Blog.create!(id: 31, created_at: '2014-12-19 21:26:50', blog_category_id: 3, user_id: 1, title:'카톡 빨리 망했으면 좋겠다', description: '개떡같은 카톡 쓰지마요~~',
 content: '<p>여러분이 메신저를 쓰는데 두가지 선택사항이 있다면 어느것을 택하겠습니까?</p>
 <p>1. 중간에서 도청될수 있으며 국가에서 기록을 요구할때 그동안의 기록(채팅기록)을 제공하는 메신저</p>
 <p>2. 중간에서 도청될수 없으며 국가에서 기록을 요구해도 제공하지 않는 메신저</p>
@@ -1123,7 +1125,7 @@ content: '<p>여러분이 메신저를 쓰는데 두가지 선택사항이 있�
 <p>&nbsp;</p>
 <p>텔레그램을 적극적으로 사용하고 홍보해주세요~~</p>')
 
-Blog.create!(id: 32, blog_category_id: 3, user_id: 1, title:'전세계에서 탄피 갯수 세서 줍는 유일한 군대', description: '서로 줘패니 총알도 못 믿고, 탄피까지 세는 불신의 군대', is_html: true,
+Blog.create!(id: 32, created_at: '2015-01-22 22:53:12', blog_category_id: 3, user_id: 1, title:'전세계에서 탄피 갯수 세서 줍는 유일한 군대', description: '서로 줘패니 총알도 못 믿고, 탄피까지 세는 불신의 군대', is_html: true,
              content: '<p>군대라는 곳이 원래 생각을 많이 할 필요 없는 조직이긴 하지만,</p>
 <p>탄피를 일일이 주워서 갯수 맞추는 짓은 생각할수록 참 병신같아 보였었다.</p>
 <p>제대하고 나서 보니 역시나 그런 짓거리에 집착하는 군대는 사실상 한국군밖에 없었다.</p>
@@ -1165,14 +1167,14 @@ Blog.create!(id: 32, blog_category_id: 3, user_id: 1, title:'전세계에서 탄
 <p>한국군이 유독 탄피에 집착했던 이유는 군기가 철저해서가 아니다.</p>
 <p><strong>서로를 인간으로 못 믿는 병든 조직이었기 때문이다.</strong></p>')
 
-Blog.create!(id: 33, blog_category_id: 2, user_id: 1, title:'리눅스 인터넷뱅킹, 신한은행이 최고',tag_list: '신한은행',description: '역시 리눅스 인터넷 뱅킹도 신한은행이 최고네요',
+Blog.create!(id: 33, created_at: '2015-03-14 19:31:07', blog_category_id: 2, user_id: 1, title:'리눅스 인터넷뱅킹, 신한은행이 최고',tag_list: '신한은행',description: '역시 리눅스 인터넷 뱅킹도 신한은행이 최고네요',
 content: '<p>국민은행의 10배 효율이라는 신한은행</p>
 <p>역시 리눅스 인터넷 뱅킹도 제일 앞서가네요</p>
 <p>무늬만 오픈뱅킹인 다른 은행들과는 차원이 다르네요</p>
 <p>다른 은행들 오픈뱅킹 이용해볼려다가 혈압올라 죽을뻔 했습니다.</p>
 <p>리눅스로 인터넷 뱅킹 하려면 신한은행이 최고에요~</p>')
 
-Blog.create!(id: 34, blog_category_id: 3, user_id: 1, title:'탈조선의 필수, 외국어 능력',tag_list: '외국어,헬조선,탈출', description: '외국어 공부가 이렇게 중요했다니',
+Blog.create!(id: 34, created_at: '2015-09-09 23:05:46', blog_category_id: 3, user_id: 1, title:'탈조선의 필수, 외국어 능력',tag_list: '외국어,헬조선,탈출', description: '외국어 공부가 이렇게 중요했다니',
 content: '<p>아무 생각없이 살다보니 어느새 30중반</p>
 <p>살기좋은곳이라고 믿었던 이곳은 하루 40명씩 자살하는 지옥같은곳</p>
 <p>깨닫고서 탈출하려고 해보니 언어능력이 안되네..........</p>
@@ -1184,7 +1186,7 @@ content: '<p>아무 생각없이 살다보니 어느새 30중반</p>
 <p>&nbsp;</p>
 <p>나 헬조선 탈출할래!!~~~</p>')
 
-Blog.create!(id: 35, blog_category_id: 2, user_id: 1, title:'퇴사할때도 따지지 않으면 호구됩니다.',tag_list: '퇴사,호구', description: '퇴사때 이것저것 잘 따져야 자기 것 챙겨먹습니다.',
+Blog.create!(id: 35, created_at: '2015-10-20 21:42:19', blog_category_id: 2, user_id: 1, title:'퇴사할때도 따지지 않으면 호구됩니다.',tag_list: '퇴사,호구', description: '퇴사때 이것저것 잘 따져야 자기 것 챙겨먹습니다.',
 content: '<p>X같은 회사 퇴사통보하고 즐겁게 지내던중</p>
 <p>연차수당 계산해보려고 연차 몇일 남았나 알아보려고 경리년한테 전화하니</p>
 <p>2년이 안되어서 계산을 한참해봐야 된다는 황당한 답변!!</p>
@@ -1207,7 +1209,7 @@ content: '<p>X같은 회사 퇴사통보하고 즐겁게 지내던중</p>
 <p>소리치더니 10분만에 뭐하자는건지...</p>
 <p>따지면 15일 이내 입금이고 안따지면 30일인거임?? 모든 직원한테 이런식으로 하나봄</p>')
 
-Blog.create!(id: 36, blog_category_id: 3, user_id: 1, title:'헴프씨드(hemp seed) 맛있네요', description: '맛좋고 건강에 좋은 헴프씨드(hemp seed)',
+Blog.create!(id: 36, created_at: '2015-11-17 20:18:34', blog_category_id: 3, user_id: 1, title:'헴프씨드(hemp seed) 맛있네요', description: '맛좋고 건강에 좋은 헴프씨드(hemp seed)',
 content: '<p>요즈음 헴프씨드(hemp seed)가 인기입니다.</p>
 <p>&quot;기적의 다이어트&quot; 열풍으로 널리 알려졌는데 코코넛 오일과 함께 최고의 다이어트 식품이라고 합니다.</p>
 <p>영양가도 풍부하여 각종 영양소가 다른것에 몇배에 이른다고 합니다.</p>
@@ -1217,7 +1219,7 @@ content: '<p>요즈음 헴프씨드(hemp seed)가 인기입니다.</p>
  <p>대마는 줄기도 옷만드는데쓰고 씨앗도 이리 맛좋고 영양이 많다니 참 좋은 식물입니다.</p>
 <p>대마를 널리 심어 맛있는 헴프씨드(hemp seed)를 맘껏 먹으면 좋겠습니다.</p>')
 
-Blog.create!(id: 37, blog_category_id: 3, user_id: 1, title:'메신저는 텔레그램이 최고네요', description: '이상한 메신저들 말고 그냥 텔레그램 쓰자',
+Blog.create!(id: 37, created_at: '2015-12-11 22:47:02', blog_category_id: 3, user_id: 1, title:'메신저는 텔레그램이 최고네요', description: '이상한 메신저들 말고 그냥 텔레그램 쓰자',
 content: '<p>저는 처음 메신저 접했던게 AOL메신저였습니다.</p>
 <p>바로 메세지가 보내지는 메신저 프로그램은 그야말로 신세계였습니다.</p>
 <p>AOL쓰다가 MSN, 네이트온으로  옮겨가며 사용했던 기억이납니다.</p>
@@ -1238,7 +1240,7 @@ content: '<p>저는 처음 메신저 접했던게 AOL메신저였습니다.</p>
 <p>검색에서 cutegram 찾어서 설치하면 바로 사용가능합니다.</p>
 <p>리눅스에서 마음껏 메신저 쓸수 있는 cutegram사용해보세요~~</p>')
 
-Blog.create!(id: 38, blog_category_id: 3, user_id: 1, title:'이 세상은 메트릭스, 메트릭스 조종자는 SM매니아',tag_list: '메트릭스', description: '이 세상은 메트릭스였습니다.  메트릭스 조종자는 SM매니아입니다.',
+Blog.create!(id: 38, created_at: '2016-02-25 23:34:58', blog_category_id: 3, user_id: 1, title:'이 세상은 메트릭스, 메트릭스 조종자는 SM매니아',tag_list: '메트릭스', description: '이 세상은 메트릭스였습니다.  메트릭스 조종자는 SM매니아입니다.',
 content: '시간이 똑같이 흐르지 않는다는 것을 어렴풋이 짐작하고 있었다.
 그러던중 군대를 가게되고 짐작은 확신으로 바뀌게 되었다.
 그렇다!!  누군가 시간을 조정하여 즐거울때는 빠르게 괴로울때는 느리게 가게 조종하고 있던 것이다!!
@@ -1246,7 +1248,7 @@ content: '시간이 똑같이 흐르지 않는다는 것을 어렴풋이 짐작�
 이 SM성향의 존재는 주말마다 2~6배속으로 빠르게 가기 리모콘을 누르고 평일에 일할때는 2~6배속 느리게 가기를 누른다.
 나는 빨간약을 먹지 않고도 이 세상이 조작된 메트릭스임을 깨우쳤다.')
 
-Blog.create!(id: 39, blog_category_id: 3, user_id: 1, title:'우리나라는 식민지, 북한은 자주국가',tag_list: '식민지,미군', description: '미군주둔하는 식민지 헬조선',
+Blog.create!(id: 39, created_at: '2016-04-19 21:09:26', blog_category_id: 3, user_id: 1, title:'우리나라는 식민지, 북한은 자주국가',tag_list: '식민지,미군', description: '미군주둔하는 식민지 헬조선',
 content: '북한에는 주북조선중국군 주둔 안하는데
 우리나라는 왜 주한미군 주둔하나요??
 그것도 공짜로?? 오히려 우리가 비용 대가면서???
@@ -1255,7 +1257,7 @@ content: '북한에는 주북조선중국군 주둔 안하는데
 그래서 정전협정에서도 우리나라는 당사자 아니라고 하네요=식민지니깐
 ')
 
-Blog.create!(id: 40, blog_category_id: 3, user_id: 1, title:'우리 헬조선은 이렇습니다',tag_list: '헬조선,자살,식민지,카스트,미군', description: '우리 헬조선은 이런 자랑스러운 나라입니다',
+Blog.create!(id: 40, created_at: '2016-06-28 22:21:43', blog_category_id: 3, user_id: 1, title:'우리 헬조선은 이렇습니다',tag_list: '헬조선,자살,식민지,카스트,미군', description: '우리 헬조선은 이런 자랑스러운 나라입니다',
 content: '미군 돈대주면서 주둔시키는
 우리나라는 햇빛 잘드는 나라로는 세계최고 자살률
 아프리카 우간다 보다 못한 금융시스템을 가지고 있으며
@@ -1263,7 +1265,7 @@ GDP훨씬 낮은 같은 징병제의 태국보다 병사월급 적고
 카스트제도의 인도보다 계층상승 안되는 나라라고 합니다
 헬조선 만쉐~~')
 
-Blog.create!(id: 41, blog_category_id: 2, user_id: 1, title:'김은숙 작가 참 생각없고 문제 많네...  기본 법도 모르는 건가???',tag_list: '사적제제,법치,불법', description: '너무나 보기 불편한 김은숙의 불법적 사고',
+Blog.create!(id: 41, created_at: '2017-01-20 23:56:17', blog_category_id: 2, user_id: 1, title:'김은숙 작가 참 생각없고 문제 많네...  기본 법도 모르는 건가???',tag_list: '사적제제,법치,불법', description: '너무나 보기 불편한 김은숙의 불법적 사고',
 content: '김은숙 작가  사상, 작품이 좀 문제가 많네.......
 작품들 보면 악을 법이 아닌 사적제재로 처벌하는것을 좋아하는것 같음
 사형(私刑= 사적제제)은 중죄 입니다.
@@ -1271,7 +1273,7 @@ content: '김은숙 작가  사상, 작품이 좀 문제가 많네.......
 더 글로리에서는 주여정 의사의 이런 악랄한 사적제제??    에휴.....
 한숨만 나오네  포퓰리즘을 등에 업고 사람들에게 잘못된 인식(불법)을 이렇게 심어주는게 방송 계속 되도 되는거임???')
 
-Blog.create!(id: 42, blog_category_id: 2, user_id: 1, title:'바라밀다',tag_list: '바라밀다,바라밀,파라메터,parameter,인수', description: '바라밀다가 parameter 였다니~~!!',
+Blog.create!(id: 42, created_at: '2018-05-09 21:13:38', blog_category_id: 2, user_id: 1, title:'바라밀다',tag_list: '바라밀다,바라밀,파라메터,parameter,인수', description: '바라밀다가 parameter 였다니~~!!',
 content: '요즘 불교관련 책을 좀 보고 있는데
 불교용어가 다 산스크리트어 이고 영어까지 이어진다는것은 알고 있었는데
 바라밀다? 바라밀다? parameter?  혹시나 해서 검색해보니 역시나
@@ -1280,7 +1282,7 @@ content: '요즘 불교관련 책을 좀 보고 있는데
 쓰레기가 Trash인것과 노다지가 No Touch인것 이후로 새롭게 또 안 사실이네요
 그럼 저는 이만 바라밀다')
 
-Blog.create!(id: 43, blog_category_id: 2, user_id: 1, title:'댓글부대 영화재미있네요',tag_list: '진실,가짜뉴스,SNS,메트릭스', description: '대체 무엇이 진실이고 무엇이 거짓인가, 결국 이 세상도 가짜일수 있다는거',
+Blog.create!(id: 43, created_at: '2024-04-10 22:38:05', blog_category_id: 2, user_id: 1, title:'댓글부대 영화재미있네요',tag_list: '진실,가짜뉴스,SNS,메트릭스', description: '대체 무엇이 진실이고 무엇이 거짓인가, 결국 이 세상도 가짜일수 있다는거',
 content: '댓글부대 영화 처음 나왔을때는 재미없을것 같아서 안보고 넘어갔었는데 마침 OTT로 나와서 보게되었습니다.
 간만에 몰입하면서 보게 되었네요
 처음 전파방해로 테스트 떨어지는 부분 나오는것 보면선 "삼성"인것은 알겠더라고요
@@ -1290,7 +1292,7 @@ content: '댓글부대 영화 처음 나왔을때는 재미없을것 같아서 �
 
 
 Blog.create!(
-  id: 44,
+  id: 44, created_at: '2024-05-14 21:27:49',
   blog_category_id: 2,
   user_id: 1,
   title: '나라가 뭔데 성인사이트를 차단하냐? 한국 인터넷 검열의 황당함',
@@ -1355,7 +1357,7 @@ Blog.create!(
 )
 
 
-Blog.create!(id: 45, blog_category_id: 2, user_id: 1, title:'약속 안 지키는 인간들은 여전히 곳곳에 있군요',tag_list: '신용, 불신', description: '지긋지긋한 약속 안 지키는 인간들',
+Blog.create!(id: 45, created_at: '2024-06-03 20:44:16', blog_category_id: 2, user_id: 1, title:'약속 안 지키는 인간들은 여전히 곳곳에 있군요',tag_list: '신용, 불신', description: '지긋지긋한 약속 안 지키는 인간들',
 content: '살면서 보면 약속 안지키는 사람들이 지키는 사람들 보다 훨씬 많았지요
 특히 저는 잘못 살아왔는지 주변 친구들이 보면 약속 지키는 친구들은 별로 없었습니다.
 이제 나이 들고 그런 친구들도 멀리하고 볼일 없어서 예전 기억을 잊고 살아가고 있었는데....
@@ -1365,7 +1367,7 @@ content: '살면서 보면 약속 안지키는 사람들이 지키는 사람들 
 그래서 거래 하겠다고 연락 와서 약속을 잡지만 막상 시간되면 연락 두절입니다.
 아.... 이 인간들은 이럴꺼면 애초에 왜 연락한거지요??  도무지 이해 할 수가 없습니다.')
 
-Blog.create!(id: 46, blog_category_id: 2, user_id: 1, title:'알콜중독자는 못 말려',tag_list: '알콜, 중독, 마약, 알콜중독, 알콜의존', description: '마약이랑 다를바 없는 알콜, 차라리 대마초 허용하고 알콜을 금지하는 나을듯',
+Blog.create!(id: 46, created_at: '2024-06-25 23:08:31', blog_category_id: 2, user_id: 1, title:'알콜중독자는 못 말려',tag_list: '알콜, 중독, 마약, 알콜중독, 알콜의존', description: '마약이랑 다를바 없는 알콜, 차라리 대마초 허용하고 알콜을 금지하는 나을듯',
 content: '친구가 아는동생이라고 알콜중독자를 소개시켜 줬는데 같이 어울리다 친해졌습니다.
 그래서 애정어린 조언으로 술 좀 끊고 정상적인 삶을 살자고 이야기 해도 귓등으로도 안 듣네요
 술도 그냥 천천히 즐기면서 먹으면 좋을것 같은데 왜 이렇게 급하게 먹어서 혼자 맛이 가는지 모르겠네요
@@ -1373,7 +1375,7 @@ content: '친구가 아는동생이라고 알콜중독자를 소개시켜 줬는
 
 알콜중독 문제가 심각하다는것을 경험 할 수 있는 좋은 경험이였습니다.')
 
-Blog.create!(id: 47, blog_category_id: 2, user_id: 1, title:'계집애만 못한 40대 남자라니....',tag_list: '삐짐, 연락두절, 차단, 손절', description: '나이 40넘게 먹고 삐지고 연락 끊는 초딩여자애만 못한 놈',
+Blog.create!(id: 47, created_at: '2024-07-14 22:52:07', blog_category_id: 2, user_id: 1, title:'계집애만 못한 40대 남자라니....',tag_list: '삐짐, 연락두절, 차단, 손절', description: '나이 40넘게 먹고 삐지고 연락 끊는 초딩여자애만 못한 놈',
 content: '친구라고 오래 지낸놈이 있는데
 매번 지 혼자 삐지면 연락 두절이네요
 옛날에도 한 번 혼자 삐져서 2년정도 연락 안된적이 있는데 그 때는 대체 왜 삐진것인지도 지금도 몰라요
@@ -1385,7 +1387,7 @@ content: '친구라고 오래 지낸놈이 있는데
 2년정도 연락 안되었을때 손절했어야 되는데 그 때 용서해줬던게 실수네요
 지금이라도 손절해서 손해를 더 이상 나지 않게 해야겠습니다.')
 
-Blog.create!(id: 48, blog_category_id: 2, user_id: 1,
+Blog.create!(id: 48, created_at: '2024-07-30 21:35:24', blog_category_id: 2, user_id: 1,
              title:'한국에도 네오나치가 존재합니다',
              tag_list: '국뽕, 네오나치, 극단적민족주의, 혐오, 우월주의',
              description: '국뽕을 넘어서 타 민족 혐오와 배제를 외치는 한국형 네오나치적 사고는 실제로 존재합니다.',
@@ -1418,7 +1420,7 @@ Blog.create!(id: 48, blog_category_id: 2, user_id: 1,
 ')
 
 Blog.create!(
-  id: 49,
+  id: 49, created_at: '2024-08-08 23:19:42',
   blog_category_id: 2,
   user_id: 1,
   title: '창조과학은 왜 과학이 아닌가? 진화론을 부정하는 사이비 과학의 실체',
@@ -1506,7 +1508,7 @@ Blog.create!(
 <p>과학은 이름이 아니라, <strong>방법과 증거</strong>로 증명되는 것이니까요.</p>'
 )
 
-Blog.create!(id: 50, blog_category_id: 2, user_id: 1, title:'신들렸던 경험 공유합니다.',tag_list: '신들림, 이중성, 배신, 여자', description: '여자랑 있으려고 비맞는 친구들에게 거짓말했던 x놈을 신들려서 잡아낸 경험',
+Blog.create!(id: 50, created_at: '2024-08-14 22:03:58', blog_category_id: 2, user_id: 1, title:'신들렸던 경험 공유합니다.',tag_list: '신들림, 이중성, 배신, 여자', description: '여자랑 있으려고 비맞는 친구들에게 거짓말했던 x놈을 신들려서 잡아낸 경험',
 content: '친구와 월드컵경기장으로 축구를 보러 갔었습니다.
 재미있게 축구를 보고 나오니 비가 조금씩 내리더니 점점 빗 줄기가 세차지더라고요
 그래서 또 서로 다 아는 다른친구에게 전화를 걸어서 이러이러해서 비를 맞고 있다 차가지고 데리러 와 줄 수 있냐고 물어봤습니다.
@@ -1550,13 +1552,13 @@ content: '친구와 월드컵경기장으로 축구를 보러 갔었습니다.
 ')
 
 =begin
-Blog.create!(id: 51, blog_category_id: 2, user_id: 1, title:'국뽕 역사 왜곡의 허상',tag_list: '국뽕, 역사왜곡, 조작', description: '사장님이 미쳤어요가 아니라 국뽕들이 미쳤어요~~!! ㅋㅋㅎ',
+Blog.create!(id: 51, created_at: '2024-08-17 21:47:13', blog_category_id: 2, user_id: 1, title:'국뽕 역사 왜곡의 허상',tag_list: '국뽕, 역사왜곡, 조작', description: '사장님이 미쳤어요가 아니라 국뽕들이 미쳤어요~~!! ㅋㅋㅎ',
 content: '국뽕이 예전부터 활개치고 다니는것은 알았지만,
 이번에 국뽕-네오나치 친구를 만나고 나서는 실제적인 우려섞인 관심을 가지게 되었습니다.
 그래서 좀 자세히 살펴보니 온통 국뽕의 미친 소리, 가짜뉴스 온 통 미디어를 도배하고 있었네요
 ')
 
-Blog.create!(id: 52, blog_category_id: 4, user_id: 1, title:'환경의 역습, 최고의 위기 폭염',tag_list: '폭염, 열대야', description: '이제 지구가 바이러스인 인간들을 폭염으로 제거하기 시작했다',
+Blog.create!(id: 52, created_at: '2024-08-20 14:26:39', blog_category_id: 4, user_id: 1, title:'환경의 역습, 최고의 위기 폭염',tag_list: '폭염, 열대야', description: '이제 지구가 바이러스인 인간들을 폭염으로 제거하기 시작했다',
 content: '이번 여름은 정말 더웠지요?, 저도 죽는줄 알았네요, 그나마 에어컨 쐬면서 있었는데요
 
 
@@ -1564,7 +1566,7 @@ content: '이번 여름은 정말 더웠지요?, 저도 죽는줄 알았네요, 
 =end
 
 Blog.create!(
-  id: 53,
+  id: 53, created_at: '2025-02-11 22:14:51',
   blog_category_id: 4,
   user_id: 1,
   title: '화산은 피해보다 이익이 훨씬 크다, 인류를 먹여 살리는 화산의 진실',
@@ -1643,7 +1645,7 @@ Blog.create!(
 )
 
 Blog.create!(
-  id: 54,
+  id: 54, created_at: '2025-05-16 21:39:27',
   blog_category_id: 4,
   user_id: 1,
   title: '빙하수가 위험하다고? 인류가 빙하 녹은 물로 사는 이유',
@@ -1717,7 +1719,7 @@ Blog.create!(
 
 
 Blog.create!(
-  id: 55,
+  id: 55, created_at: '2025-08-22 23:02:44',
   blog_category_id: 2,
   user_id: 1,
   title: '몽골제국이 오래 가지 못한 이유, 술과 알콜중독',
@@ -1794,7 +1796,7 @@ Blog.create!(
 )
 
 Blog.create!(
-  id: 56,
+  id: 56, created_at: '2025-11-07 22:28:19',
   blog_category_id: 2,
   user_id: 1,
   title: '살인청부업자와 장기밀매조직은 왜 현실에서 존재하지 않을까?',
@@ -1871,7 +1873,7 @@ Blog.create!(
 )
 
 Blog.create!(
-  id: 57,
+  id: 57, created_at: '2026-02-03 21:51:36',
   blog_category_id: 2,
   user_id: 1,
   title: '역사 국뽕과 유사역사학, 왜 환빠 음모론은 끝나지 않을까',
@@ -2253,12 +2255,12 @@ Blog.create!(
   이제는 편리함만이 아니라 지속 가능성도 함께 고민해야 할 시점입니다.
   </p>
   ',
-  created_at: '2026-04-18 01:23:52',
-  updated_at: '2026-04-18 01:23:52'
+  created_at: '2026-05-21 22:08:44',
+  updated_at: '2026-05-21 22:08:44'
 )
 
 Blog.create!(
-  id: 63,
+  id: 63, created_at: '2026-06-12 22:17:45',
   blog_category_id: 3,
   user_id: 1,
   title: '한자 모르는 대한민국, 이대로 괜찮은가?',
@@ -2444,7 +2446,7 @@ Blog.create!(
 
 
 Blog.create!(
-  id: 64,
+  id: 64, created_at: '2026-08-21 21:43:08',
   blog_category_id: 4,
   user_id: 1,
   title: '영어에도 존댓말이 있었다? 살아보니 사람 사는 곳은 다 똑같더라',
@@ -2655,7 +2657,7 @@ Blog.create!(
 '
 )
 
-Blog.create!(id:65, blog_category_id: 2, user_id: 1, title:'신라의 수도 경주를 떨게 한 완도의 청해진 세력',tag_list: '장보고, 완도, 경주, 신라', description: '신라 수도 경주를 벌벌떨게 했던 완도',
+Blog.create!(id:65, created_at: '2026-10-07 22:56:31', blog_category_id: 2, user_id: 1, title:'신라의 수도 경주를 떨게 한 완도의 청해진 세력',tag_list: '장보고, 완도, 경주, 신라', description: '신라 수도 경주를 벌벌떨게 했던 완도',
              content: '
 <p>
 장보고는 완도에 설치된 청해진을 기반으로 해상 무역을 장악하며 막대한 부와 군사력을 축적했다.
@@ -2696,7 +2698,7 @@ Blog.create!(id:65, blog_category_id: 2, user_id: 1, title:'신라의 수도 경
 </p>')
 
 =begin
-Blog.create!(id: 66, blog_category_id: 4, user_id: 1, title:'중국 독재, 통제 비판',tag_list: '중국, 독재, 통제, 차단', description: '중국도 독재와 통제 차단등을 벗어나 정상적인 나라로 돌아오길 바랍니다',
+Blog.create!(id: 66, created_at: '2026-11-19 21:24:57', blog_category_id: 4, user_id: 1, title:'중국 독재, 통제 비판',tag_list: '중국, 독재, 통제, 차단', description: '중국도 독재와 통제 차단등을 벗어나 정상적인 나라로 돌아오길 바랍니다',
 content: '나와 중국의 관계를 돌이켜 보면
 어렸을때부터 중국은 공산,독재 국가로의 존재감 보다
 삼국지, 무협소설등의 전통문화의 나라로 인식하였고 삼국지에 빠지며 역사를 좋아하다 보니 중국역사도 저절로 공부되게 되었다.

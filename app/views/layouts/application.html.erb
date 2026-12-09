@@ -6,7 +6,8 @@
 <meta name="author" content="Sleeping-Lion">
 <link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= feed_url(format: :rss) %>">
 	<%= stylesheet_link_tag "front", :media => "all" %>
-	<link rel="icon" href="/favicon.ico">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <%= csrf_meta_tags %>
 <%= csp_meta_tag -%>
@@ -18,11 +19,19 @@
 <div id="mom">
 	<div id="main" class="container">
 		<% if current_page?(root_path) %>
-			<div class="jumbotron text-center mt-4 mb-4 p-5 rounded-4 bg-body">
-				<h2><%=raw t(:home_main_title) %></h2>
-				<h3 class="lead"><%=raw t(:home_main_description) %></h3>
-				<p>이곳은 잠자는 사자의 개인홈페이지로 웹제작 문의는 <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener">제대로웹</a>으로 해주세요</p>
-			</div>
+			<section class="home-hero mt-4 mb-4">
+				<div class="home-hero-stars" aria-hidden="true"></div>
+				<img src="/favicon.svg" class="home-hero-lion" width="112" height="112" alt="" aria-hidden="true">
+				<div class="home-hero-text">
+					<h2><%=raw t(:home_main_title) %></h2>
+					<p class="lead"><%=raw t(:home_main_description) %></p>
+					<div class="home-hero-actions">
+						<%= link_to t('activerecord.models.blog'), blogs_path, class: 'btn btn-primary rounded-pill px-4 fw-bold' %>
+						<%= link_to t('activerecord.models.gallery'), galleries_path, class: 'btn btn-outline-light rounded-pill px-4' %>
+					</div>
+					<p class="home-hero-note">이곳은 잠자는 사자의 개인홈페이지로 웹제작 문의는 <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener">제대로웹</a>으로 해주세요</p>
+				</div>
+			</section>
 			<hr class="none">
 			<% else %>
 			<%= render 'layouts/page_header' %>

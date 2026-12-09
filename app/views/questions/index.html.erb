@@ -1,44 +1,39 @@
 <% breadcrumb :questions %>
-<div id="sl_question_index">
-	<article class="table-responsive-lg">
-		<table class="table table-striped table-hover">
-			<colgroup>
-				<col style="width:130px" />
-				<col />
-				<col style="width:90px" />
-				<col style="width:90px" />
-				<col style="width:130px" />
-			</colgroup>
-			<thead class="thead-default">
-				<tr>
-					<th class="sl_t_name"><%=t(:label_name) %></th>
-					<th class="sl_t_title"><%=t(:label_title) %></th>
-					<th class="text-right"><%=t(:label_answer) %></th>
-					<th class="text-right"><%=t(:label_count) %></th>
-					<th class="text-center"><%=t(:label_created_at) %></th>
-				</tr>
-			</thead>
-			<tbody>
-				<% unless @questions.empty? %>
-				<% @questions.each do |question| %>
-				<tr data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-					<td class="sl_t_name"><%=question.user.nickname %></td>
-					<td class="sl_t_title"> <% if(question.secret?) %><%=image_tag('lock.png', alt: '비밀글') %><% if question.user==current_user %>  <%=link_to question.title,question %> <% else %>비밀글입니다.<% end %><% else %> <%=link_to question.title,question %><% end %> </td>
-					<td class="text-right"><% if question.comment_threads.exists? %><span class="badge text-bg-success"><%=t(:answer) %></span><% else %><span class="badge text-bg-secondary"><%=t(:no_answer) %></span><% end %></td>
-					<td class="text-right"><%=question.count+question.impressionist_count(:filter=>:ip_address) %></td>
-					<td class="text-center"><%=time_ago_in_words question.created_at.to_date %></td>
-				</tr>
-				<% end %>
-				<% else %>
-				<tr>
-					<td colspan="5"><p><%=t(:no_data) %></p></td>
-				</tr>
-				<% end %>
-			</tbody>
-		</table>
-	</article>
-	<div id="sl_index_bottom_menu">
-		<%= link_to t(:link_new), new_question_path,:rel=>"nofollow",:class=>"btn btn-primary" %>
+<section id="sl_question_index">
+	<% if @questions.empty? %>
+		<p class="sl-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<ul class="sl-board-list">
+			<% @questions.each do |question| %>
+				<li class="sl-board-row" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-board-main">
+						<% if question.comment_threads.exists? %>
+							<span class="sl-badge sl-badge-done"><%= t(:answer) %></span>
+						<% else %>
+							<span class="sl-badge sl-badge-muted"><%= t(:no_answer) %></span>
+						<% end %>
+						<% if question.secret? %>
+							<%= image_tag('lock.png', alt: t(:secret_post), class: 'sl-lock', width: 14, height: 14) %>
+							<% if question.user == current_user %>
+								<%= link_to question.title, question, class: 'sl-board-title' %>
+							<% else %>
+								<span class="sl-board-title text-body-secondary"><%= t(:secret_post) %></span>
+							<% end %>
+						<% else %>
+							<%= link_to question.title, question, class: 'sl-board-title' %>
+						<% end %>
+					</div>
+					<div class="sl-board-meta">
+						<span><%= question.user&.nickname %></span>
+						<span><%= t(:label_count) %> <%= question.count + question.impressionist_count(filter: :ip_address) %></span>
+						<time datetime="<%= question.created_at.iso8601 %>"><%= time_ago_in_words question.created_at %></time>
+					</div>
+				</li>
+			<% end %>
+		</ul>
+	<% end %>
+	<div class="sl-list-bottom">
+		<%= link_to t(:link_new), new_question_path, rel: "nofollow", class: "btn btn-primary" %>
 		<%= paginate @questions %>
 	</div>
-</div>
+</section>

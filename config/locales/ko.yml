@@ -163,6 +163,11 @@ ko:
       upload: "업로드"
       delete: "삭제"
 
+  comment_title : '댓글'
+  comment_placeholder : '댓글을 입력해 주세요'
+  comment_submit : '댓글 작성'
+  secret_post : '비밀글입니다.'
+  related_posts : '관련 글'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'

@@ -1,43 +1,26 @@
 <% breadcrumb :guest_books %>
 <section id="sl_guest_book_index">
-	<article class="table-responsive-lg">
-		<table width="100%" class="table table-striped table-hover">
-			<colgroup>
-				<col style="width:130px" />
-				<col />
-				<col style="width:100px" />
-				<col style="width:100px" />
-				<col style="width:130px" />
-			</colgroup>
-			<thead class="thead-default">
-				<tr>
-					<th class="sl_t_sl_t_name hidden-sm hidden-xs"><%=t(:label_name) %></th>
-					<th class="sl_t_title"><%=t(:label_title) %></th>
-					<th class="text-right"><%=t(:label_comment) %></th>
-					<th class="text-right"><%=t(:label_count) %></th>
-					<th class="text-center"><%=t(:label_created_at) %></th>
-				</tr>
-			</thead>
-			<tbody>
-				<% unless @guest_books.empty? %>
-				<% @guest_books.each do |guest_book| %>
-				<tr  data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-					<td class="sl_t_name hidden-sm hidden-xs"><%=userName(guest_book,10) %></td>
-					<td class="sl_t_title"><%= link_to guest_book.title, guest_book  %></td>
-					<td class="text-right"><%= guest_book.comment_threads.count %></td>
-					<td class="text-right"><%=guest_book.count+guest_book.impressionist_count(:filter=>:ip_address) %></td>
-					<td class="text-center"><%=time_ago_in_words guest_book.created_at.to_date %></td>
-				</tr>
-				<% end %>
-				<% else %>
-				<tr>
-					<td colspan="5"><p><%=t(:no_data)%></p></td>
-				</tr>
-				<% end %>
-			</tbody>
-		</table>
-	</article>
-	<div id="sl_bottom_menu">
+	<% if @guest_books.empty? %>
+		<p class="sl-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<ul class="sl-board-list">
+			<% @guest_books.each do |guest_book| %>
+				<li class="sl-board-row" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-board-main">
+						<%= link_to guest_book.title, guest_book, class: 'sl-board-title' %>
+						<% comment_count = guest_book.comment_threads.count %>
+						<% if comment_count > 0 %><span class="sl-board-count" title="<%= t(:label_comment) %>">[<%= comment_count %>]</span><% end %>
+					</div>
+					<div class="sl-board-meta">
+						<span><%= userName(guest_book, 10) %></span>
+						<span><%= t(:label_count) %> <%= guest_book.count + guest_book.impressionist_count(filter: :ip_address) %></span>
+						<time datetime="<%= guest_book.created_at.iso8601 %>"><%= time_ago_in_words guest_book.created_at %></time>
+					</div>
+				</li>
+			<% end %>
+		</ul>
+	<% end %>
+	<div class="sl-list-bottom">
 		<%= link_to t(:link_new), new_guest_book_path, rel: 'nofollow', class: 'btn btn-primary' %>
 		<%= paginate @guest_books %>
 	</div>

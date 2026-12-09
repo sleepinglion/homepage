@@ -1,24 +1,23 @@
 <% breadcrumb :guest_book, @guest_book %>
 <section id="guest_book_show">
-	<div class="slboard_content">
-		<div class="sl_content_header box_header">
-			<h2><%= @guest_book.title %></h2>
-			<p><%=t(:label_name)%> : <span><%=userName(@guest_book,10) %></span>&nbsp;&nbsp;&nbsp; <%=t(:label_created_at)%> : <span><%= l(@guest_book.created_at.to_date, format: :long) %></span></p>
+	<article class="sl-post">
+		<div class="sl-post-header">
+			<h2 class="sl-post-title"><%= @guest_book.title %></h2>
+			<p class="sl-post-info">
+				<span><%= userName(@guest_book, 10) %></span>
+				<time datetime="<%= @guest_book.created_at.iso8601 %>"><%= l(@guest_book.created_at.to_date, format: :long) %></time>
+			</p>
 		</div>
-		<div class="sl_content_main">
-			<div class="sl_content_text">
-				<%=simple_format @guest_book.content.to_s %>
-			</div>
+		<div class="sl-post-body sl_content_text">
+			<%= simple_format @guest_book.content.to_s %>
 		</div>
-	</div>
-	<div class="row">
-		<div class="col-12">
-			<%= render partial: "comments/templete", locals: {commentable: @guest_book, new_comment: @comment} %>
-		</div>
-	</div>
-	<div class="row">
-		<div class="btn-group btn-group-lg col-12 mt-3" role="group">
-			<%=link_to t(:link_list),guest_books_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-		</div>
+	</article>
+
+	<%= render partial: "comments/templete", locals: {commentable: @guest_book, new_comment: @comment} %>
+
+	<div class="sl-post-footer">
+		<%= link_to guest_books_path, class: 'btn btn-secondary' do %>
+			<span class="material-icons" aria-hidden="true">list</span><%= t(:link_list) %>
+		<% end %>
 	</div>
 </section>

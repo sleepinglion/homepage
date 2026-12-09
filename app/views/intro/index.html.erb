@@ -1,40 +1,55 @@
 <% breadcrumb :intro %>
-<section id="sl_intro_index" class="col-12" data-controller="gallery">
-	<article class="row">
-		<div id="sl_intro_left" class="col-12 col-lg-6">
-			<%=link_to image_tag('/images/intro/large_thumb_sl.jpg',loading: 'lazy',:alt=>'잠자는사자'), '/images/intro/sl.jpg', :title=>'잠자는사자',"data-src": '/images/intro/sl.jpg',"data-fancybox": "gallery" %>
-		</div>
-		<div id="sl_intro_right" class="col-12 col-lg-6">
-			<h3><%=t(:sl_intro_title) %></h3>
-			<dl>
-				<dt><%=t(:name) %></dt>
-				<dd><%=raw t(:name_call) %></dd>
-				<dt><%=t(:sex) %></dt>
-				<dd><%=t(:male) %></dd>
-				<dt><%=t(:birthday) %></dt>
-				<dd><%=t(:sl_birthday) %></dd>
-				<dt><%=t(:job) %></dt>
-				<dd><%=t(:web_programer) %></dd>
-				<dt><%=t(:height) %></dt>
-				<dd>180cm</dd>
-				<dt><%=t(:weight) %></dt>
-				<dd>80kg</dd>
-				<dt><%=t(:like) %></dt>
-				<dd>
-					개 , 아이들 , 철도 , 프로그래밍 , 리눅스 , 중국요리
-				</dd>
-				<dt><%=t(:hate) %></dt>
-				<dd>
+<section id="sl_intro_index" class="intro" data-controller="gallery">
+  <article class="intro-card">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-12 col-md-5">
+        <%= link_to '/images/intro/sl.jpg', class: 'intro-photo', title: '잠자는사자', "data-src": '/images/intro/sl.jpg', "data-fancybox": "gallery" do %>
+          <%= image_tag '/images/intro/sl.jpg', width: 480, height: 640, alt: '잠자는사자' %>
+        <% end %>
+      </div>
+      <div class="col-12 col-md-7">
+        <div class="intro-head">
+          <p class="intro-eyebrow"><%= t(:web_programer) %></p>
+          <h3><%= t(:sl_intro_title) %></h3>
+        </div>
 
-					자동차 , 학교 , 군대 , 윈도우 , 주한미군
-        </dd>
-        <dt>E-mail</dt>
-        <dd><%=mail_to "admin@sleepinglion.pe.kr","admin@sleepinglion.pe.kr" %></dd>
-        <dt>텔레그램</dt>
-        <dd><%=link_to "@toughjjh","https://t.me/toughjjh" %></dd>
-			</dl>
-		</div>
-	</article>
+        <dl class="intro-info">
+          <div><dt><%= t(:name) %></dt><dd><%= raw t(:name_call) %></dd></div>
+          <div><dt><%= t(:sex) %></dt><dd><%= t(:male) %></dd></div>
+          <div><dt><%= t(:birthday) %></dt><dd><%= t(:sl_birthday) %></dd></div>
+          <div><dt><%= t(:job) %></dt><dd><%= t(:web_programer) %></dd></div>
+          <div><dt><%= t(:height) %></dt><dd>180cm</dd></div>
+          <div><dt><%= t(:weight) %></dt><dd>80kg</dd></div>
+        </dl>
+
+        <div class="intro-tags">
+          <h4><%= t(:like) %></h4>
+          <ul class="intro-chips intro-chips-like">
+            <% %w[개 아이들 철도 프로그래밍 리눅스 중국요리].each do |item| %>
+              <li><%= item %></li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="intro-tags">
+          <h4><%= t(:hate) %></h4>
+          <ul class="intro-chips intro-chips-hate">
+            <% %w[자동차 학교 군대 윈도우 주한미군].each do |item| %>
+              <li><%= item %></li>
+            <% end %>
+          </ul>
+        </div>
+
+        <div class="intro-contact">
+          <%= mail_to "admin@sleepinglion.pe.kr", class: 'btn btn-primary rounded-pill px-4' do %>
+            <span class="material-icons" aria-hidden="true">mail</span> admin@sleepinglion.pe.kr
+          <% end %>
+          <%= link_to "https://t.me/toughjjh", class: 'btn btn-outline-primary rounded-pill px-4', target: '_blank', rel: 'noopener' do %>
+            <span class="material-icons" aria-hidden="true">send</span> 텔레그램 @toughjjh
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </article>
 </section>
 <% content_for :json_ld do %>
   <%= json_ld_script(json_ld_for_profile()) %>

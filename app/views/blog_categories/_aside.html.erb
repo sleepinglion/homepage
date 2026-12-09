@@ -14,14 +14,14 @@
     	<% if blog_category.blog_category_id.nil? %>
 			<li>
       	<% if blog_category.leaf %>
-      	<%= link_to blogs_path(:blog_category_id=>blog_category.id) do %><%=blog_category.title.truncate(16) %>(<%=blog_category.blogs_count.to_s %>)<% end %>
+      	<%= link_to blogs_path(:blog_category_id=>blog_category.id), class: ('active' if params[:blog_category_id].to_i==blog_category.id) do %><span><%=blog_category.title.truncate(16) %></span><span class="aside-count"><%=blog_category.blogs_count %></span><% end %>
       	<% else %>
       	<span class="c_pointer"><span><%=blog_category.title %></span><span class="cursor">&nbsp;&gt;&gt;</span></span>
       	<% end %>
       	<ul>
     			<% @aside_blog_categories.each do |blog_sub_category| %>
       		<% if blog_sub_category.blog_category_id==blog_category.id %>
-      		<li <% if params[:blog_category_id].to_i==blog_sub_category.id.to_i %>class="active"<% end %>><%= link_to blog_sub_category.title.truncate(16)+'('+blog_sub_category.blogs_count.to_s+')', blogs_path(:blog_category_id=>blog_sub_category.id)  %></li>
+      		<li <% if params[:blog_category_id].to_i==blog_sub_category.id.to_i %>class="active"<% end %>><%= link_to blogs_path(:blog_category_id=>blog_sub_category.id) do %><span><%=blog_sub_category.title.truncate(16) %></span><span class="aside-count"><%=blog_sub_category.blogs_count %></span><% end %></li>
       		<% end %>
       		<% end %>
       	</ul>
@@ -32,6 +32,5 @@
 			<li><%=t(:no_data) %></li>
     	<% end %>
 		</ul>
-		<%=link_to t(:link_more),blogs_path,:class=>'more' %>
 	</div>
 </article>

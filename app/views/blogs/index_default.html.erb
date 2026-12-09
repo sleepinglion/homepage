@@ -1,38 +1,39 @@
 <% breadcrumb :blogs %>
 <section id="sl_blog_index">
-	<%=render 'categories' %>
-	<section id="sl_blog">
-		<% unless @blogs.empty? %>
+	<%= render 'categories' %>
+	<% if @blogs.empty? %>
+		<p class="sl-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<div class="sl-post-list">
 			<% @blogs.each do |blog| %>
-				<article class="media p-3 rounded" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-					<%=link_to blog_path(blog),:class=>"pull-left" do %>
-						<% unless blog.blog_pictures_count.zero? %>
-							<%=image_tag blog.blog_picture.picture.small_thumb.url, :class=>"media-object",:alt=>blog.title,:loading=>'lazy'  %>
+				<article class="sl-post-item" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-post-item-body">
+						<div class="sl-post-meta">
+							<% if blog.blog_category %><span class="sl-badge"><%= blog.blog_category.title %></span><% end %>
+							<time datetime="<%= blog.created_at.iso8601 %>" title="<%= l blog.created_at.to_date, format: :long %>"><%= time_ago_in_words blog.created_at %></time>
+						</div>
+						<h3 class="sl-post-item-title"><%= link_to blog.title, blog_path(blog) %></h3>
+						<p class="sl-post-item-desc"><%= blog.description %></p>
+						<% tags = blog.tags.select { |tag| tag.name.present? } %>
+						<% if tags.any? %>
+							<p class="sl-post-item-tags">
+								<% tags.each do |tag| %><%= link_to "##{tag.name}", tag_path(tag: tag.name) %><% end %>
+							</p>
+						<% end %>
+					</div>
+					<% if blog.blog_picture&.picture.present? %>
+						<%= link_to blog_path(blog), class: 'sl-post-item-thumb', tabindex: -1, 'aria-hidden': 'true' do %>
+							<%= image_tag blog.blog_picture.picture.medium_thumb.url, alt: '', loading: 'lazy', width: 200, height: 200 %>
 						<% end %>
 					<% end %>
-					<div class="media-body">
-						<h3 class="media-heading"><%=link_to blog.title,blog_path(blog) %></h3>
-						<p><%=link_to blog.description,blog_path(blog) %></p>
-						<p class="tags">
-							<% blog.tags.each do |tag| %>
-								<% if tag.name? %>
-									<%=link_to "##{tag}",tag_path(:tag => tag.name) %>
-								<% end %>
-							<% end %>
-						</p>
-					</div>
 				</article>
 			<% end %>
-		<% else %>
-			<div>
-				<p><%=t(:no_data) %></p>
-			</div>
-		<% end %>
-		<div id="sl_bottom_menu">
-			<% if can? :create, Blog %>
-				<%= link_to t(:link_new), new_blog_path,:rel=>"nofollow",:class=>"btn btn-default" %>
-			<% end %>
-			<%= paginate @blogs %>
 		</div>
-	</section>
+	<% end %>
+	<div class="sl-list-bottom">
+		<% if can? :create, Blog %>
+			<%= link_to t(:link_new), new_blog_path, rel: "nofollow", class: "btn btn-primary" %>
+		<% end %>
+		<%= paginate @blogs %>
+	</div>
 </section>

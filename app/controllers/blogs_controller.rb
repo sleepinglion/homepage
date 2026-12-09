@@ -10,11 +10,11 @@ class BlogsController < ApplicationController
       @blog_category = BlogCategory.find(params[:blog_category_id])
       @title = "#{@blog_category.title} - #{t('activerecord.models.blog')}"
       @meta_description = "#{@blog_category.title} 카테고리 글 목록입니다. #{t(:meta_description_blog)}"
-      @blogs = Blog.where(blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
+      @blogs = Blog.includes(:blog_category, :blog_picture, :tags).where(blog_category_id: @blog_category.id).order(id: :desc).page(params[:page]).per(15)
     else
       @title = t('activerecord.models.blog')
       @meta_description = t(:meta_description_blog)
-      @blogs = Blog.order(id: :desc).page(params[:page]).per(15)
+      @blogs = Blog.includes(:blog_category, :blog_picture, :tags).order(id: :desc).page(params[:page]).per(15)
     end
 
     @template = '/blogs/index_default'

@@ -1,0 +1,6 @@
+<div class="sl-comment-head">
+  <strong class="sl-comment-name"><%= comment.user&.nickname %></strong>
+  <time datetime="<%= comment.created_at.iso8601 %>" title="<%= comment.created_at.strftime('%Y-%m-%d %H:%M') %>"><%= time_ago_in_words(comment.created_at) %></time>
+  <%= link_to t(:link_delete), comment_path(comment), method: :delete, rel: "nofollow", class: 'sl-comment-delete', data: { confirm: t(:delete_confirm) } %>
+</div>
+<div class="sl-comment-text"><%= comment.body %></div>

@@ -41,13 +41,18 @@ ja:
   go_show : '상세'
   go_new : '생성'
 
+  comment_title : 'コメント'
+  comment_placeholder : 'コメントを入力してください'
+  comment_submit : 'コメントする'
+  secret_post : '非公開の投稿です。'
+  related_posts : '関連記事'
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'
-      previous : '이전'
-      last : '마지막'
-      next : '다음'
-      first : '처음'
+      previous : '前へ'
+      last : '最後'
+      next : '次へ'
+      first : '最初'
 
   date:
     abbr_day_names:

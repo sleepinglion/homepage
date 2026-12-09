@@ -7,7 +7,7 @@ class GuestBooksController < ApplicationController
   def index
     @title=t('activerecord.models.guest_book')
     @meta_description=t(:meta_description_guest_book)
-    @guest_books = GuestBook.order(id: 'desc').page(params[:page]).per(15)
+    @guest_books = GuestBook.includes(:user).order(id: 'desc').page(params[:page]).per(15)
 
     respond_to do |format|
       format.html # index.html.erb
