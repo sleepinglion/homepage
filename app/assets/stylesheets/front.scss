@@ -446,7 +446,7 @@ a.left:active {background-position: -60px 0}
   #main {margin:0;padding:0 0 2%;width:100%;border-radius:5px}
   #sl_main_blog li {margin-bottom:10px}
   #sl_main_blog li.m_nm {margin-right:0}
-  #main-main {margin:0;padding:0;}
+  #main-main {margin:0}
   #main-main article {padding-left:2.5%;padding-right:2.5%}
   #main-main article .more {right:2.5%}
   #main-main article ul {margin:0;padding:0;list-style:none}
@@ -756,6 +756,7 @@ a.home-card:hover .home-card-title {color: var(--bs-link-hover-color); text-deco
   .home-section-head h3 {font-size: 1.2rem}
   .home-card-body {padding: .65rem .75rem .8rem}
   .home-card-title {font-size: .9rem}
+  #main-main .home-board {padding: 0; border: 0; border-radius: 0; background: transparent}
 }
 
 /* Aside (right sidebar) */
