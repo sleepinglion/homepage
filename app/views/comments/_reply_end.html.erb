@@ -1,0 +1,5 @@
+<% comments.each do |comment| %>
+  <div class="sl-comment" id="comment<%= comment.id %>">
+    <%= render partial: "comments/comment_body", locals: {comment: comment} %>
+  </div>
+<% end %>

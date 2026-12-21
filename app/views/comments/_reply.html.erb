@@ -1,0 +1,10 @@
+<% comments.each do |comment| %>
+  <div class="sl-comment" id="comment<%= comment.id %>">
+    <%= render partial: "comments/comment_body", locals: {comment: comment} %>
+    <% if comment.children.any? %>
+      <div class="sl-comment-children">
+        <%= render partial: "comments/reply_end", locals: {comments: comment.children} %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

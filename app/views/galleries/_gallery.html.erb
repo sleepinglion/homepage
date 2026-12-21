@@ -1,0 +1,90 @@
+<ol class="nav nav-tabs">
+	<% unless gallery_categories.empty? %>
+		<% gallery_categories.each do |gallery_category| %>
+			<li class="nav-item">
+				<% if gallery_category.id!=nil && (gallery_category_id==gallery_category.id)
+						 m_class="nav-link active"
+					 else
+						 m_class="nav-link"
+					 end
+				%>
+				<%= link_to galleries_path(:gallery_category_id=>gallery_category.id),:class=>m_class do %>
+					<%= gallery_category.title %><span class="hidden-xs">(<%= gallery_category.galleries_count %>)</span>
+				<% end %>
+			</li>
+		<% end %>
+	<% else %>
+		<li>
+			<%= t(:no_data)%>
+		</li>
+	<% end %>
+</ol>
+<div id="sl-gallery" class="row" data-controller="gallery">
+	<% if gallery %>
+		<div id="sl_gallery_left" class="col-12 col-lg-7">
+			<%=link_to gallery.photo.to_s,{:title=>gallery.title, :'data-fancybox'=>"gallery" } do %>
+				<figure>
+					<%= image_tag gallery.photo.large_thumb.url,:class=>'img-responsive w-100 h-auto',:alt=>gallery.title,:width=>400,:height=>300,:fetchpriority=>'high' %>
+					<figcaption id="gallery<%= gallery.id %>_img<%= gallery.id %>_span" class="image_caption">
+						<%= gallery.title %>
+					</figcaption>
+				</figure>
+			<% end %>
+		</div>
+		<div id="sl_gallery_right" class="col-12 col-lg-5">
+			<div class="gallery-description">
+				<%= simple_format gallery.content.to_s %>
+			</div>
+			<div class="add_info">
+				<span><%= get_dt_format(gallery.created_at.to_date) %></span>
+			</div>
+		</div>
+	<% end %>
+	<% if galleries.empty? %>
+		<div class="col-12"><p><%= t(:no_data) %></p></div>
+	<% else %>
+		<% slides = galleries.each_slice(6).to_a %>
+		<% current_slide = gallery ? (slides.index { |slide| slide.include?(gallery) } || 0) : 0 %>
+		<div class="col-12">
+			<div id="sl-gallery-carousel" class="sl-gallery-carousel carousel slide" data-bs-interval="false" data-bs-touch="true">
+				<% if slides.size > 1 %>
+					<div class="sl-gallery-carousel-nav">
+						<button class="btn btn-sm btn-outline-primary rounded-pill" type="button" data-bs-target="#sl-gallery-carousel" data-bs-slide="prev">
+							<span aria-hidden="true">&lsaquo;</span> <%= t('views.pagination.previous') %>
+						</button>
+						<div class="carousel-indicators">
+							<% slides.each_index do |index| %>
+								<button type="button" data-bs-target="#sl-gallery-carousel" data-bs-slide-to="<%= index %>" aria-label="<%= index + 1 %> / <%= slides.size %>"<% if index == current_slide %> class="active" aria-current="true"<% end %>></button>
+							<% end %>
+						</div>
+						<button class="btn btn-sm btn-outline-primary rounded-pill" type="button" data-bs-target="#sl-gallery-carousel" data-bs-slide="next">
+							<%= t('views.pagination.next') %> <span aria-hidden="true">&rsaquo;</span>
+						</button>
+					</div>
+				<% end %>
+				<div class="carousel-inner">
+					<% slides.each_with_index do |slide, index| %>
+						<div class="carousel-item<% if index == current_slide %> active<% end %>">
+							<div class="row g-2">
+								<% slide.each do |item| %>
+									<div class="col-4 col-md-2">
+										<%= link_to gallery_path(item), class: "sl-gallery-thumb#{' current' if item == gallery}", title: item.title, 'aria-current': (item == gallery ? 'page' : nil) do %>
+											<%= image_tag item.photo.medium_thumb.url, alt: item.title, loading: 'lazy', width: 200, height: 200 %>
+										<% end %>
+									</div>
+								<% end %>
+							</div>
+						</div>
+					<% end %>
+				</div>
+			</div>
+		</div>
+	<% end %>
+
+	<div class="col-12">
+		<% if can? :create, Gallery %>
+			<%= link_to t(:link_new),new_gallery_path,:rel=>"nofollow",:class=>"btn btn-outline-primary" %>
+		<% end %>
+		<%= paginate galleries %>
+	</div>
+</div>

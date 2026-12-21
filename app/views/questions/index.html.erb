@@ -1,0 +1,39 @@
+<% breadcrumb :questions %>
+<section id="sl_question_index">
+	<% if @questions.empty? %>
+		<p class="sl-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<ul class="sl-board-list">
+			<% @questions.each do |question| %>
+				<li class="sl-board-row" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-board-main">
+						<% if question.comment_threads.exists? %>
+							<span class="sl-badge sl-badge-done"><%= t(:answer) %></span>
+						<% else %>
+							<span class="sl-badge sl-badge-muted"><%= t(:no_answer) %></span>
+						<% end %>
+						<% if question.secret? %>
+							<span class="material-icons sl-lock" style="font-size:1rem" role="img" aria-label="<%= t(:secret_post) %>">lock</span>
+							<% if question.readable_by?(current_user) %>
+								<%= link_to question.title, question, class: 'sl-board-title' %>
+							<% else %>
+								<span class="sl-board-title text-body-secondary"><%= t(:secret_post) %></span>
+							<% end %>
+						<% else %>
+							<%= link_to question.title, question, class: 'sl-board-title' %>
+						<% end %>
+					</div>
+					<div class="sl-board-meta">
+						<span><%= question.user&.nickname %></span>
+						<span><%= t(:label_count) %> <%= question.count %></span>
+						<time datetime="<%= question.created_at.iso8601 %>"><%= time_ago_in_words question.created_at %></time>
+					</div>
+				</li>
+			<% end %>
+		</ul>
+	<% end %>
+	<div class="sl-list-bottom">
+		<%= link_to t(:link_new), new_question_path, rel: "nofollow", class: "btn btn-primary" %>
+		<%= paginate @questions %>
+	</div>
+</section>

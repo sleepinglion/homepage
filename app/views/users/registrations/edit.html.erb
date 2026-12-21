@@ -1,0 +1,103 @@
+<% picture = @user.user_pictures.detect(&:persisted?) || @user.user_pictures.first || @user.user_pictures.build %>
+<% current_picture = picture.persisted? && picture.picture? ? picture.picture : nil %>
+<section id="sl_account_edit" class="sl-account">
+	<div class="sl-account-profile">
+		<div class="sl-account-avatar">
+			<% if current_picture %>
+				<%= image_tag current_picture.medium_thumb.url, alt: @user.nickname_was %>
+			<% else %>
+				<span aria-hidden="true"><%= @user.nickname_was.to_s.first %></span>
+			<% end %>
+		</div>
+		<div class="sl-account-who">
+			<strong><%= @user.nickname_was %></strong>
+			<span><%= @user.email_was %></span>
+			<small>
+				<%= l @user.created_at.to_date, format: :long %> 가입
+				<% if @user.sign_in_count.to_i > 0 %> · 로그인 <%= @user.sign_in_count %>회<% end %>
+			</small>
+		</div>
+	</div>
+
+	<%= form_for @user, as: :user, url: user_registration_path,
+	             html: { method: :put, multipart: true, class: 'sl-account-form' } do |f| %>
+		<%= render "users/shared/error_messages", resource: @user %>
+
+		<div class="sl-account-card">
+			<h3>기본 정보</h3>
+			<div class="mb-3">
+				<%= f.label :nickname, class: 'form-label' %>
+				<%= f.text_field :nickname, class: 'form-control', required: true, maxlength: 60, autocomplete: 'nickname' %>
+			</div>
+			<div class="mb-3">
+				<%= f.label :description, class: 'form-label' %>
+				<%= f.text_field :description, class: 'form-control', maxlength: 150, placeholder: '나를 한 줄로 소개해 주세요' %>
+			</div>
+			<div>
+				<%= f.label :url, class: 'form-label' %>
+				<%= f.url_field :url, class: 'form-control', maxlength: 150, placeholder: 'https://www.example.com' %>
+			</div>
+		</div>
+
+		<div class="sl-account-card">
+			<h3>프로필 사진</h3>
+			<%= f.fields_for :user_pictures, picture do |pp| %>
+				<div class="sl-account-picture" data-controller="picture">
+					<div class="sl-account-picture-preview">
+						<img src="<%= current_picture&.medium_thumb&.url %>" alt="" data-picture-target="image"<% unless current_picture %> hidden<% end %>>
+						<svg data-picture-target="placeholder" viewBox="0 0 24 24" width="48" height="48" fill="currentColor" aria-hidden="true"<% if current_picture %> hidden<% end %>><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+					</div>
+					<div class="sl-account-picture-input">
+						<%= pp.file_field :picture, accept: 'image/*', class: 'form-control', data: { action: 'change->picture#preview' } %>
+						<p class="form-text mb-0">JPG, PNG, WEBP 이미지. 정사각형으로 잘려 표시됩니다.</p>
+						<% if current_picture %>
+							<div class="form-check mt-2">
+								<%= pp.check_box :_destroy, class: 'form-check-input', data: { action: 'change->picture#toggleDelete' } %>
+								<%= pp.label :_destroy, '사진 삭제', class: 'form-check-label' %>
+							</div>
+						<% end %>
+					</div>
+				</div>
+			<% end %>
+		</div>
+
+		<div class="sl-account-card">
+			<h3>로그인 정보</h3>
+			<p class="sl-account-help">이메일이나 비밀번호를 바꿀 때만 현재 비밀번호를 입력하세요. 다른 항목은 비밀번호 없이 저장됩니다.</p>
+			<div class="mb-3">
+				<%= f.label :email, class: 'form-label' %>
+				<%= f.email_field :email, class: 'form-control', required: true, autocomplete: 'email' %>
+			</div>
+			<div class="row g-3 mb-3">
+				<div class="col-12 col-md-6">
+					<%= f.label :password, '새 비밀번호', class: 'form-label' %>
+					<%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', placeholder: '바꾸지 않으려면 비워 두세요' %>
+					<p class="form-text mb-0">4자 이상</p>
+				</div>
+				<div class="col-12 col-md-6">
+					<%= f.label :password_confirmation, class: 'form-label' %>
+					<%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password' %>
+				</div>
+			</div>
+			<div>
+				<%= f.label :current_password, class: 'form-label' %>
+				<%= f.password_field :current_password, class: 'form-control', autocomplete: 'current-password' %>
+			</div>
+		</div>
+
+		<div class="sl-account-actions">
+			<%= link_to t(:link_back), root_path, class: 'btn btn-outline-secondary' %>
+			<%= f.submit '저장', class: 'btn btn-primary px-4' %>
+		</div>
+	<% end %>
+
+	<div class="sl-account-card sl-account-danger">
+		<div>
+			<h3>회원 탈퇴</h3>
+			<p class="mb-0">탈퇴하면 계정과 함께 작성한 글이 모두 삭제되며 되돌릴 수 없습니다.</p>
+		</div>
+		<%= button_to '회원 탈퇴', user_registration_path, method: :delete,
+		              class: 'btn btn-outline-danger',
+		              form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>
+	</div>
+</section>

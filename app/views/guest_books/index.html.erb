@@ -1,0 +1,27 @@
+<% breadcrumb :guest_books %>
+<section id="sl_guest_book_index">
+	<% if @guest_books.empty? %>
+		<p class="sl-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<ul class="sl-board-list">
+			<% @guest_books.each do |guest_book| %>
+				<li class="sl-board-row" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+					<div class="sl-board-main">
+						<%= link_to guest_book.title, guest_book, class: 'sl-board-title' %>
+						<% comment_count = guest_book.comment_threads.count %>
+						<% if comment_count > 0 %><span class="sl-board-count" title="<%= t(:label_comment) %>">[<%= comment_count %>]</span><% end %>
+					</div>
+					<div class="sl-board-meta">
+						<span><%= userName(guest_book, 10) %></span>
+						<span><%= t(:label_count) %> <%= guest_book.count %></span>
+						<time datetime="<%= guest_book.created_at.iso8601 %>"><%= time_ago_in_words guest_book.created_at %></time>
+					</div>
+				</li>
+			<% end %>
+		</ul>
+	<% end %>
+	<div class="sl-list-bottom">
+		<%= link_to t(:link_new), new_guest_book_path, rel: 'nofollow', class: 'btn btn-primary' %>
+		<%= paginate @guest_books %>
+	</div>
+</section>

@@ -1,0 +1,51 @@
+<% breadcrumb :blog, @blog %>
+<div id="sl_blog_show">
+	<%= render 'categories' %>
+	<article class="sl-post">
+		<div class="sl-post-header">
+			<% if @blog.blog_category %>
+				<%= link_to @blog.blog_category.title, blogs_path(blog_category_id: @blog.blog_category.id), class: 'sl-badge' %>
+			<% end %>
+			<h2 class="sl-post-title"><%= @blog.title %></h2>
+			<p class="sl-post-info">
+				<span><%= @blog.user&.nickname %></span>
+				<time datetime="<%= @blog.created_at.iso8601 %>"><%= l(@blog.created_at.to_date, format: :long) %></time>
+			</p>
+		</div>
+		<div class="sl-post-body sl_content_text">
+			<% if @blog.is_html %>
+				<%= content_with_image_attrs(@blog.content.to_s, @blog.title) %>
+			<% else %>
+				<%= content_with_image_attrs(simple_format(@blog.content.to_s), @blog.title) %>
+			<% end %>
+		</div>
+		<% unless @blog.tags.count.zero? %>
+			<p class="sl-post-tags">
+				<span class="visually-hidden"><%= t('activerecord.models.tag') %></span>
+				<% @blog.tags.each do |tag| %><%= link_to "##{tag.name}", tag_path(tag: tag.name) %><% end %>
+			</p>
+		<% end %>
+	</article>
+
+	<% if @related_blogs.present? %>
+		<section class="sl-related">
+			<h3><%= t(:related_posts) %></h3>
+			<ul>
+				<% @related_blogs.each do |blog| %>
+					<li><%= link_to blog.title, blog_path(blog) %></li>
+				<% end %>
+			</ul>
+		</section>
+	<% end %>
+
+	<%= render partial: "comments/templete", locals: {commentable: @blog, new_comment: @comment} %>
+
+	<div class="sl-post-footer">
+		<%= link_to blogs_path(blog_category_id: @blog_category&.id), class: 'btn btn-secondary' do %>
+			<span class="material-icons" aria-hidden="true">list</span><%= t(:link_list) %>
+		<% end %>
+	</div>
+</div>
+<% content_for :json_ld do %>
+  <%= json_ld_script(json_ld_for_blog(@blog)) %>
+<% end %>

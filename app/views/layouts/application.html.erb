@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+<meta charset="utf-8">
+<script>
+	/* 저장된 테마(light/dark)가 없으면 시스템 설정을 따름 — CSS보다 먼저 적용해 깜빡임 방지 */
+	(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}})();
+</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+	<%= display_meta_tags(default_meta_tags) %>
+<meta name="author" content="Sleeping-Lion">
+<link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= feed_url(format: :rss) %>">
+	<%= stylesheet_link_tag "front", :media => "all" %>
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<%# 마우스만 올려도 미리 불러오면 조회수가 올라가므로 끔 %>
+<meta name="turbo-prefetch" content="false">
+<%= csrf_meta_tags %>
+<%= csp_meta_tag -%>
+<%= yield :json_ld %>
+<%= json_ld_script(json_ld_for_breadcrumbs) unless current_page?(root_path) %>
+</head>
+<body>
+<%= render :partial => 'layouts/header' %>
+<div id="mom">
+	<div id="main" class="container">
+		<% if current_page?(root_path) %>
+			<section class="home-hero mt-4 mb-4">
+				<div class="home-hero-stars" aria-hidden="true"></div>
+				<img src="/favicon.svg" class="home-hero-lion" width="112" height="112" alt="" aria-hidden="true">
+				<div class="home-hero-text">
+					<h2><%=raw t(:home_main_title) %></h2>
+					<p class="lead"><%=raw t(:home_main_description) %></p>
+					<div class="home-hero-actions">
+						<%= link_to t('activerecord.models.blog'), blogs_path, class: 'btn btn-primary rounded-pill px-4 fw-bold' %>
+						<%= link_to t('activerecord.models.gallery'), galleries_path, class: 'btn btn-outline-light rounded-pill px-4' %>
+					</div>
+					<p class="home-hero-note">이곳은 잠자는 사자의 개인홈페이지로 웹제작 문의는 <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener">제대로웹</a>으로 해주세요</p>
+				</div>
+			</section>
+			<hr class="none">
+			<% else %>
+			<%= render 'layouts/page_header' %>
+		<% end  %>
+		<div class="row">
+			<main <% if current_page?(root_path) %>id="main-main"<% end %> class="sub-main<% if session[:no_aside] %> col-12<% else %> col-12 col-xl-9<% end %>">
+				<%= render 'layouts/ad' %>
+				<%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
+				<%=yield %>
+			</main>
+			<%= render 'layouts/aside' %>
+		</div>
+	</div>
+</div>
+<%= render :partial => 'layouts/footer' %>
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog"></div>
+<%= javascript_importmap_tags %>
+<%# .env 의 GTAG_ID 가 없으면 구글 태그를 넣지 않는다 %>
+<% if ENV['GTAG_ID'].present? %>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= ENV['GTAG_ID'] %>"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', '<%= j ENV['GTAG_ID'] %>');
+</script>
+<% end %>
+</body>
+</html>
