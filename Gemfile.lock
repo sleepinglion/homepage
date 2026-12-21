@@ -571,7 +571,7 @@ DEPENDENCIES
   capistrano-rails
   capistrano-rbenv
   capybara
-  carrierwave (~> 2.0)
+  carrierwave (~> 2.2, >= 2.2.7)
   cssbundling-rails
   debug
   dotenv-rails
